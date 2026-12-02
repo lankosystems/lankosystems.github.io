@@ -92,16 +92,17 @@
     letter-spacing:2.5px; text-transform:uppercase; opacity:0.85;
   }
   .aengus-link{
-    display:inline-flex; align-items:center; gap:5px;
-    padding:5px 10px; border-radius:8px;
+    display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    padding:4px 10px; border-radius:8px;
     border:1px solid rgba(221,165,8,0.4);
     color:var(--shop-gold-light); background:rgba(0,0,0,0.25);
     font-family:var(--display-text); font-weight:700; font-size:12px;
     text-transform:uppercase; letter-spacing:0.4px; text-decoration:none;
-    white-space:nowrap; line-height:1;
+    white-space:nowrap; line-height:1.25; text-align:center;
   }
+  .aengus-link .al-sub{ font-size:9px; font-weight:600; letter-spacing:0.3px; opacity:0.72; }
   .aengus-link:hover{ background:rgba(0,0,0,0.4); color:var(--shop-gold-light); }
-  @media (max-width:700px){ .aengus-link .txt{ display:none; } .aengus-link{ padding:6px 8px; } }
+  @media (max-width:700px){ .aengus-link .al-sub{ display:none; } .aengus-link{ padding:6px 8px; } }
   .topbar-right{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .synclamp{ font-family:var(--mono); font-size:11.5px; color:var(--shop-gold-light); display:flex; align-items:center; gap:7px; }
   .synclamp .bulb{ width:8px; height:8px; border-radius:50%; background:var(--shop-gold-deep); }
@@ -574,9 +575,9 @@
       </div>
       <div class="topbar-right">
         <div class="synclamp" id="synclamp"><span class="bulb"></span><span id="synctext">Connecting</span></div>
-        <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos</a>
-        <a class="aengus-link" href="odin.html" title="Open Odin">Odin</a>
-        <a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">&#8962;<span class="txt"> Aengus</span></a>
+        <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos<span class="al-sub">Timeclock</span></a>
+        <a class="aengus-link" href="odin.html" title="Open Odin">Odin<span class="al-sub">Projects</span></a>
+        <a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">Aengus<span class="al-sub">Overview</span></a>
       </div>
     </header>
     <nav class="tabs" id="tabs"></nav>
@@ -1017,7 +1018,7 @@
       if(dup) return dup.id;
       list.push(stub);
       return ref.set({ value:list, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
-        .then(function(){ return stub.id; });
+        .then(function(){ pushAwardedJobToSheet(stub); return stub.id; });
     }).then(function(pid){
       lamp('on','Synced');
       q.awarded = pid;
@@ -1026,6 +1027,33 @@
       console.error('award failed', e); lamp('off','Not saved');
       toast('Could not hand this off to Odin. Check the connection and try again.', true);
       return null;
+    });
+  }
+
+  /* ---------------- Jobs-sheet bridge (award-time push) ----------------
+     Odin normally only pushes a job to the jobs sheet the moment its
+     project's Save transitions it out of "awaiting" - which can sit for
+     days if nobody has opened the project in Odin yet. Awarding a won
+     quote pushes the job number immediately instead, straight from here,
+     so Kairos can clock against it the moment it's won rather than
+     whenever someone gets around to initiating it in Odin. Same bridge,
+     same upsert-by-job-number payload Odin's own pushJobToSheet sends;
+     reads Odin's jobsUrl/jobsToken read-only (Kubera never writes
+     odin_state/settings). Fire-and-forget, same as the Job Review push
+     below - never blocks or fails the award itself. */
+  function pushAwardedJobToSheet(stub){
+    return firebaseDb.collection('odin_state').doc('settings').get().then(function(snap){
+      var s = snap.exists ? snap.data().value : null;
+      if(!s || !s.jobsUrl || !s.jobsToken) return { skipped:'bridge not configured' };
+      if(!stub.jobRef) return { skipped:'no job number' };
+      var payload = { token: s.jobsToken, job: String(stub.jobRef).trim(),
+        desc: (stub.title || stub.customerName || stub.quoteNum || '').trim(),
+        hours: {}, due: stub.dueDate || '', status: 'A' };
+      return fetch(s.jobsUrl, { method:'POST', headers:{'Content-Type':'text/plain'},
+        body: JSON.stringify(payload) }).then(function(r){ return r.json(); });
+    }).catch(function(e){
+      console.error('job sheet push (from Kubera award) failed', e);
+      return { error: String(e) };
     });
   }
 
