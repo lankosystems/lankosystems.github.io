@@ -75,16 +75,17 @@
     letter-spacing:2.5px; text-transform:uppercase; opacity:0.85;
   }
   .aengus-link{
-    display:inline-flex; align-items:center; gap:5px;
-    padding:5px 10px; border-radius:8px;
+    display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    padding:4px 10px; border-radius:8px;
     border:1px solid rgba(221,165,8,0.4);
     color:var(--shop-gold-light); background:rgba(0,0,0,0.25);
     font-family:var(--display-text); font-weight:700; font-size:12px;
     text-transform:uppercase; letter-spacing:0.4px; text-decoration:none;
-    white-space:nowrap; line-height:1;
+    white-space:nowrap; line-height:1.25; text-align:center;
   }
+  .aengus-link .al-sub{ font-size:9px; font-weight:600; letter-spacing:0.3px; opacity:0.72; }
   .aengus-link:hover{ background:rgba(0,0,0,0.4); color:var(--shop-gold-light); }
-  @media (max-width:700px){ .aengus-link .txt{ display:none; } .aengus-link{ padding:6px 8px; } }
+  @media (max-width:700px){ .aengus-link .al-sub{ display:none; } .aengus-link{ padding:6px 8px; } }
   nav{ display:flex; gap:4px; flex-wrap:wrap; }
   nav button{ background:none; border:1px solid transparent; color:var(--shop-gray);
     font-family:var(--display-text); font-weight:700; font-size:13px; letter-spacing:0.8px;
@@ -413,9 +414,9 @@
       <div class="spacer"></div>
       <div id="lamp"><span class="dot"></span><span id="lampTxt">Connecting</span></div>
       <div id="whoami"><span id="whoTxt"></span><button id="signOut">Sign out</button></div>
-      <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos</a>
-      <a class="aengus-link" href="kubera.html" title="Open Kubera">Kubera</a>
-      <a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">&#8962;<span class="txt"> Aengus</span></a>
+      <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos<span class="al-sub">Timeclock</span></a>
+      <a class="aengus-link" href="kubera.html" title="Open Kubera">Kubera<span class="al-sub">Quotes</span></a>
+      <a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">Aengus<span class="al-sub">Overview</span></a>
     </header>
   </div>
   <main><div class="wrap" id="view"></div></main>
@@ -1187,6 +1188,7 @@
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
         '<button class="btn ghost" id="pjBack">Back to list</button>' +
         '<button class="btn danger" id="pjDelete">Delete</button>' +
+        (p.jobRef ? '<button class="btn ghost" id="pjPushSheet">Send to job sheet</button>' : '') +
         '<button class="btn dark" id="pjSave">Save project</button>' +
       '</div></div>';
 
@@ -1365,6 +1367,21 @@
           saveProjects(state.projects.filter(function(x){ return x.id!==p.id; }))
             .then(function(ok){ if(ok) go('projects'); });
         }, true);
+    };
+    /* Manual retry: the automatic push only fires once, at the moment a
+       project's Save transitions it out of "awaiting" (see pjSave above).
+       A project that reached a later stage some other way (imported,
+       status set directly, or a push that failed) never gets that moment
+       again, so this lets anyone force it - same idempotent upsert-by-
+       job-number call, safe to press more than once. */
+    var pushBtn = document.getElementById('pjPushSheet');
+    if(pushBtn) pushBtn.onclick = function(){
+      pushBtn.disabled = true; pushBtn.textContent = 'Sending…';
+      pushJobToSheet(p).then(function(res){
+        pushBtn.disabled = false; pushBtn.textContent = 'Send to job sheet';
+        if(res && res.ok) toast('Job ' + p.jobRef + (res.created ? ' added to' : ' updated on') + ' the jobs sheet.');
+        else toast('Job sheet push failed: ' + ((res && (res.error || res.skipped)) || 'unknown'), true);
+      });
     };
     Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function(el){
       el.oninput = function(){ p[el.getAttribute('data-f')] =
