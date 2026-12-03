@@ -2319,14 +2319,33 @@ function renderCalendarTab(){
      from innerHTML defaulting back to the top - that's the "every action
      bumps me to the header" complaint, most noticeable in the Daily Log's
      long entry list. Switching to a genuinely different view or admin tab
-     still lands at the top, same as before, since that's a real navigation. */
+     still lands at the top, same as before, since that's a real navigation.
+     This used to track window.scrollY, which never actually moved - body is
+     overflow:hidden app-wide, and every screen scrolls inside its own flex
+     child instead (.admin-body for the admin tabs, .action-view-scroll for
+     clock in/out, main.rack for the rack, etc), so that fix was a no-op and
+     saves kept jumping back to the top anyway. findScrollEl walks the stage
+     for whichever single element is actually overflowing right now, so this
+     keeps working regardless of which screen or future screen has the
+     scrolling region. */
   var __lastRenderKey = null;
+  function findScrollEl(root){
+    if(!root) return null;
+    var queue = [root];
+    while(queue.length){
+      var el = queue.shift();
+      if(el.scrollHeight > el.clientHeight + 1) return el;
+      for(var i=0; i<el.children.length; i++) queue.push(el.children[i]);
+    }
+    return null;
+  }
   function render(){
     document.body.classList.toggle('admin-open', STATE.view==='admin');
     var key = STATE.view + '|' + (STATE.adminTab||'');
     var sameScreen = (key === __lastRenderKey);
-    var scrollY = sameScreen ? window.scrollY : 0;
     var stage = document.getElementById('stage');
+    var prevScrollEl = sameScreen ? findScrollEl(stage) : null;
+    var prevScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
     switch(STATE.view){
       case 'setup': stage.innerHTML = renderSetup(); break;
       case 'rack': stage.innerHTML = renderRack(); break;
@@ -2346,7 +2365,10 @@ case 'timeoff-request': stage.innerHTML = renderTimeOffRequest(); break;
     renderStampOverlay();
     renderScreensaverOverlay();
     __lastRenderKey = key;
-    if(sameScreen) window.scrollTo(0, scrollY);
+    if(sameScreen && prevScrollTop){
+      var newScrollEl = findScrollEl(stage);
+      if(newScrollEl) newScrollEl.scrollTop = prevScrollTop;
+    }
   }
   function renderStampOverlay(){
     var existing = document.getElementById('stampOverlay');
