@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Lanko Kairos Timeclock 26.22</title>
+<title>Lanko Kairos Timeclock 26.23</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;800&family=Big+Shoulders+Text:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Jura:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -170,6 +170,7 @@
   }
   .xmas-banner .pill{ font-size:24px; }
   html.lanko-xmas-theme .xmas-banner{ display:flex; }
+  body.admin-open .xmas-banner{ display:none; }
 
   /* corner watermarks (wreaths top, bells bottom) + falling snow + sparkle + fairy
      lights + icicle garland on the rack (clock-in) screen while the theme is active -
@@ -711,7 +712,7 @@
   }
   /* The one place this app's version lives. The <title>, the header chip and any
      [data-app-version] element are rewritten from it on load. */
-  var APP_VERSION = '26.22';
+  var APP_VERSION = '26.23';
   document.addEventListener('DOMContentLoaded', function(){
     document.title = document.title.replace(/\d+\.\d+\s*$/, APP_VERSION);
     Array.prototype.forEach.call(document.querySelectorAll('[data-app-version]'), function(el){
