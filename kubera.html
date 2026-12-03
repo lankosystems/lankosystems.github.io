@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lanko Kubera Quote Builder 26.22</title>
+<title>Lanko Kubera Quote Builder 26.23</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;800&family=Big+Shoulders+Text:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Jura:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +29,13 @@
     --steel:        #3B5169;
     --steel-dim:    #E4EAF0;
     --line: rgba(36,24,17,0.14);
+    --muted:        #8a7f68;
+    --input-bg:     #fff;
+    --inactive-bg:  #eee;
+    --inactive-text:#999;
+    --draft-bg:     #ece7da;
+    --warn-bg:      #FBF3DC;
+    --warn-text:    #7a5c12;
 
     /* Shop-dark palette, scoped to the header only, matching Kairos's chrome
        (Kairos 26.2 brand refresh). The rest of the app keeps the light tokens
@@ -92,17 +99,16 @@
     letter-spacing:2.5px; text-transform:uppercase; opacity:0.85;
   }
   .aengus-link{
-    display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-    padding:4px 10px; border-radius:8px;
+    display:inline-flex; align-items:center; gap:5px;
+    padding:5px 10px; border-radius:8px;
     border:1px solid rgba(221,165,8,0.4);
     color:var(--shop-gold-light); background:rgba(0,0,0,0.25);
     font-family:var(--display-text); font-weight:700; font-size:12px;
     text-transform:uppercase; letter-spacing:0.4px; text-decoration:none;
-    white-space:nowrap; line-height:1.25; text-align:center;
+    white-space:nowrap; line-height:1;
   }
-  .aengus-link .al-sub{ font-size:9px; font-weight:600; letter-spacing:0.3px; opacity:0.72; }
   .aengus-link:hover{ background:rgba(0,0,0,0.4); color:var(--shop-gold-light); }
-  @media (max-width:700px){ .aengus-link .al-sub{ display:none; } .aengus-link{ padding:6px 8px; } }
+  @media (max-width:700px){ .aengus-link .txt{ display:none; } .aengus-link{ padding:6px 8px; } }
   .topbar-right{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .synclamp{ font-family:var(--mono); font-size:11.5px; color:var(--shop-gold-light); display:flex; align-items:center; gap:7px; }
   .synclamp .bulb{ width:8px; height:8px; border-radius:50%; background:var(--shop-gold-deep); }
@@ -117,7 +123,7 @@
   nav.tabs button{
     font-family:var(--display-text); font-weight:700; font-size:13px; text-transform:uppercase;
     letter-spacing:0.4px; padding:9px 16px; border-radius:8px; border:none;
-    background:transparent; color:#7a6f5c; cursor:pointer;
+    background:transparent; color:var(--muted); cursor:pointer;
   }
   nav.tabs button.active{ background:var(--oxblood); color:var(--gold-light); }
   nav.tabs button:hover:not(.active){ background:rgba(109,23,8,0.08); }
@@ -134,7 +140,7 @@
   .section-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px; }
   .section-head h1{ font-family:var(--display); font-size:22px; font-weight:700; letter-spacing:1.2px;
     text-transform:uppercase; color:var(--oxblood); margin:0; }
-  .section-head .sub{ font-family:var(--mono); font-size:12.5px; color:#7a6f5c; }
+  .section-head .sub{ font-family:var(--mono); font-size:12.5px; color:var(--muted); }
 
   .btn{
     font-family:var(--display-text); font-weight:700; font-size:13px; letter-spacing:0.3px;
@@ -142,19 +148,19 @@
     background:var(--gold); color:var(--oxblood-deep);
   }
   .btn.dark{ background:var(--oxblood); color:var(--gold-light); }
-  .btn.ghost{ background:transparent; color:#7a6f5c; border:1.5px solid var(--line); }
+  .btn.ghost{ background:transparent; color:var(--muted); border:1.5px solid var(--line); }
   .btn.danger{ background:var(--rust-dim); color:var(--rust); }
   .btn.sm{ padding:6px 11px; font-size:12px; }
   .btn:disabled{ opacity:0.45; cursor:not-allowed; }
 
   .toolbar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
   .searchbox{ flex:1; min-width:180px; font-family:var(--body); font-size:13.5px; padding:9px 12px;
-    border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    border-radius:8px; border:1px solid var(--line); background:var(--input-bg); color:var(--ink); }
 
   .datatable{ width:100%; border-collapse:collapse; background:var(--card); border-radius:10px;
     overflow:hidden; box-shadow:0 1px 0 var(--line), 0 10px 18px -14px rgba(36,24,17,0.22); }
   .datatable th{ text-align:left; font-family:var(--display-text); font-size:11px; text-transform:uppercase;
-    letter-spacing:0.6px; color:#8a7f68; padding:10px 14px; background:var(--paper-dim);
+    letter-spacing:0.6px; color:var(--muted); padding:10px 14px; background:var(--paper-dim);
     border-bottom:1px solid var(--line); white-space:nowrap; }
   .datatable td{ padding:10px 14px; font-size:13.5px; border-bottom:1px solid var(--line); vertical-align:middle; }
   .datatable tr:last-child td{ border-bottom:none; }
@@ -166,20 +172,20 @@
 
   .badge{ display:inline-block; font-family:var(--display-text); font-weight:700; font-size:10.5px;
     text-transform:uppercase; letter-spacing:0.4px; padding:3px 9px; border-radius:20px; white-space:nowrap; }
-  .badge.draft{ background:#ece7da; color:#8a7f68; }
+  .badge.draft{ background:var(--draft-bg); color:var(--muted); }
   .badge.sent{ background:var(--steel-dim); color:var(--steel); }
   .badge.won{ background:var(--olive-dim); color:var(--olive); }
   .badge.lost{ background:var(--rust-dim); color:var(--rust); }
   .badge.rev{ background:var(--gold-light); color:var(--oxblood-deep); }
   .badge.active{ background:var(--olive-dim); color:var(--olive); }
-  .badge.inactive{ background:#eee; color:#999; }
+  .badge.inactive{ background:var(--inactive-bg); color:var(--inactive-text); }
   .badge.live{ background:var(--gold-light); color:var(--oxblood-deep); }
 
-  .iconbtn{ border:none; background:transparent; cursor:pointer; font-size:12.5px; color:#8a7f68;
+  .iconbtn{ border:none; background:transparent; cursor:pointer; font-size:12.5px; color:var(--muted);
     font-family:var(--display-text); font-weight:700; text-decoration:underline; padding:2px 6px; }
   .iconbtn.danger{ color:var(--rust); }
 
-  .empty-state{ text-align:center; padding:46px 20px; color:#9a8f78; font-size:14px;
+  .empty-state{ text-align:center; padding:46px 20px; color:var(--muted); font-size:14px;
     background:var(--card); border:1px dashed var(--line); border-radius:10px; }
   .empty-state b{ display:block; font-family:var(--display); font-size:19px; color:var(--oxblood);
     margin-bottom:6px; letter-spacing:0.6px; }
@@ -195,17 +201,17 @@
   @media (max-width:820px){ .g2,.g3,.g4{ grid-template-columns:1fr; } }
   .field{ display:flex; flex-direction:column; gap:5px; min-width:0; }
   .field label{ font-family:var(--display-text); font-size:10.5px; text-transform:uppercase;
-    letter-spacing:0.5px; color:#8a7f68; font-weight:700; }
+    letter-spacing:0.5px; color:var(--muted); font-weight:700; }
   .field input, .field select, .field textarea{
     font-family:var(--body); font-size:13.5px; padding:8px 10px; border-radius:7px;
-    border:1px solid var(--line); background:#fff; color:var(--ink); width:100%; }
+    border:1px solid var(--line); background:var(--input-bg); color:var(--ink); width:100%; }
   .field input.mono, .field textarea.mono{ font-family:var(--mono); font-size:13px; }
   .field textarea{ resize:vertical; min-height:70px; line-height:1.5; }
-  .field .hint{ font-size:11.5px; color:#9a8f78; }
+  .field .hint{ font-size:11.5px; color:var(--muted); }
   .field.wide{ grid-column:1/-1; }
   .formrow{ display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:4px; }
   .formerr{ font-size:12.5px; color:var(--rust); font-weight:600; }
-  .hint{ font-size:12px; color:#8a7f68; line-height:1.55; }
+  .hint{ font-size:12px; color:var(--muted); line-height:1.55; }
   .printtip{ font-size:12.5px; color:var(--oxblood-dark); line-height:1.55; background:var(--olive-dim);
     border-left:3px solid var(--gold); border-radius:4px; padding:8px 12px; margin:-6px 0 12px; }
   .printtip b{ color:var(--oxblood); }
@@ -216,11 +222,11 @@
   /* ---------- line items ---------- */
   .items{ width:100%; border-collapse:collapse; }
   .items th{ text-align:left; font-family:var(--display-text); font-size:10.5px; text-transform:uppercase;
-    letter-spacing:0.5px; color:#8a7f68; padding:6px 8px; border-bottom:1px solid var(--line); }
+    letter-spacing:0.5px; color:var(--muted); padding:6px 8px; border-bottom:1px solid var(--line); }
   .items td{ padding:5px 6px; vertical-align:top; border-bottom:1px solid rgba(36,24,17,0.07); }
   .items input, .items textarea, .items select{
     font-family:var(--mono); font-size:12.5px; padding:7px 8px; border-radius:6px;
-    border:1px solid var(--line); background:#fff; color:var(--ink); width:100%; }
+    border:1px solid var(--line); background:var(--input-bg); color:var(--ink); width:100%; }
   .items textarea{ font-family:var(--body); resize:vertical; min-height:34px; line-height:1.45; }
   .items .c-qty{ width:74px; }
   .items .c-unit{ width:86px; }
@@ -254,9 +260,9 @@
   .ins{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
   .ins .n{ font-family:var(--display); font-size:30px; line-height:1; color:var(--oxblood); }
   .ins .l{ font-family:var(--display-text); font-weight:700; font-size:11px; text-transform:uppercase;
-    letter-spacing:0.6px; color:#8a7f68; margin-top:6px; }
-  .ins .d{ font-size:12px; color:#7a6f5c; margin-top:6px; line-height:1.5; }
-  .ins.warn{ border-color:var(--gold-dim); background:#FBF3DC; }
+    letter-spacing:0.6px; color:var(--muted); margin-top:6px; }
+  .ins .d{ font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5; }
+  .ins.warn{ border-color:var(--gold-dim); background:var(--warn-bg); }
   .ins.warn .n{ color:var(--rust); }
 
   .hgroup{ background:var(--card); border:1px solid var(--line); border-radius:10px;
@@ -269,23 +275,23 @@
   .hstat .v{ font-family:var(--mono); font-size:15px; font-weight:600; color:var(--ink); }
   .hstat .v.up{ color:var(--rust); } .hstat .v.down{ color:var(--olive); }
   .hstat .k{ font-family:var(--display-text); font-weight:700; font-size:10px; text-transform:uppercase;
-    letter-spacing:0.5px; color:#8a7f68; }
+    letter-spacing:0.5px; color:var(--muted); }
   .hocc{ width:100%; border-collapse:collapse; margin-top:10px; }
   .hocc th{ text-align:left; font-family:var(--display-text); font-size:10px; text-transform:uppercase;
-    letter-spacing:0.5px; color:#8a7f68; padding:5px 8px; border-bottom:1px solid var(--line); }
+    letter-spacing:0.5px; color:var(--muted); padding:5px 8px; border-bottom:1px solid var(--line); }
   .hocc td{ padding:5px 8px; font-size:12.5px; border-bottom:1px solid rgba(36,24,17,0.06); }
   .hocc td.m{ font-family:var(--mono); white-space:nowrap; }
   .hocc tr:last-child td{ border-bottom:none; }
   .hflag{ font-size:12px; color:var(--rust); background:var(--rust-dim); border-radius:6px;
     padding:6px 9px; margin-top:10px; line-height:1.5; }
-  .hflag.mild{ color:#7a5c12; background:#FBF3DC; }
+  .hflag.mild{ color:var(--warn-text); background:var(--warn-bg); }
 
   .prevhint{ font-size:12px; color:#5f5546; background:var(--olive-dim); border-left:3px solid var(--olive);
     padding:6px 9px; margin-top:5px; border-radius:0 6px 6px 0; line-height:1.5; }
   .prevhint b{ font-family:var(--mono); }
   .prevhint button{ border:none; background:transparent; color:var(--oxblood); font-family:var(--display-text);
     font-weight:700; font-size:11.5px; text-decoration:underline; cursor:pointer; padding:0 4px; }
-  .prevhint.stale{ background:#FBF3DC; border-left-color:var(--gold-dim); }
+  .prevhint.stale{ background:var(--warn-bg); border-left-color:var(--gold-dim); }
 
   /* ---------- estimate ---------- */
   .esttable{ font-size:12.5px; }
@@ -317,7 +323,7 @@
   .cellerr{ color:var(--rust); font-family:var(--display-text); font-weight:700; font-size:11px; }
   .chip{ font-family:var(--display-text); font-weight:700; font-size:12px; padding:8px 13px;
     border-radius:8px; border:1.5px solid var(--line); background:transparent;
-    color:#7a6f5c; cursor:pointer; }
+    color:var(--muted); cursor:pointer; }
   .chip.on{ background:var(--oxblood); color:var(--gold-light); border-color:var(--oxblood); }
 
   /* ---------- archive selection bar ----------
@@ -379,7 +385,7 @@
   }
   .docbar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
   .docbar .spacer{ flex:1; }
-  .docbar .fname{ font-family:var(--mono); font-size:12px; color:#7a6f5c; }
+  .docbar .fname{ font-family:var(--mono); font-size:12px; color:var(--muted); }
 
   .sheet{
     width:8.5in; min-height:11in; margin:0 auto; background:#fff; color:#1a1a1a;
@@ -445,11 +451,11 @@
   .dochead h1{ font-family:"Big Shoulders",sans-serif; font-size:27pt; font-weight:800; letter-spacing:2.6px;
     text-transform:uppercase; color:#7C2629; margin:0; line-height:0.95; }
   .dochead .subtitle{ font-family:"Big Shoulders Text",sans-serif; font-weight:700; font-size:8.4pt;
-    letter-spacing:1.6px; text-transform:uppercase; color:#8a7f68; margin-top:3px; }
+    letter-spacing:1.6px; text-transform:uppercase; color:var(--muted); margin-top:3px; }
   table.meta{ border-collapse:collapse; font-size:8.6pt; min-width:2.5in; }
   table.meta td{ padding:2.6px 0 2.6px 12px; text-align:right; white-space:nowrap; }
   table.meta td.k{ font-family:"Big Shoulders Text",sans-serif; font-weight:700; text-transform:uppercase;
-    letter-spacing:0.7px; color:#8a7f68; text-align:left; padding-left:0; }
+    letter-spacing:0.7px; color:var(--muted); text-align:left; padding-left:0; }
   table.meta td.v{ font-family:"IBM Plex Mono",monospace; font-weight:600; color:#1a1a1a; }
   table.meta tr.hi td.v{ color:#7C2629; }
 
@@ -464,7 +470,7 @@
 
   .refline{ font-size:9.4pt; margin-bottom:13px; }
   .refline .rl{ font-family:"Big Shoulders Text",sans-serif; font-weight:700; font-size:7.8pt;
-    letter-spacing:1.2px; text-transform:uppercase; color:#8a7f68; display:block; margin-bottom:2px; }
+    letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:2px; }
   .refline .rv{ line-height:1.5; }
 
   /* items */
@@ -495,7 +501,7 @@
   .doctotals tr.grand td{ border-top:2px solid #7C2629; padding-top:6px; background:#FBEFD2;
     font-family:"Big Shoulders",sans-serif; font-size:14pt; letter-spacing:0.8px; color:#7C2629; }
   .doctotals tr.grand td.v{ font-family:"Big Shoulders",sans-serif; }
-  .doctotals .cur{ font-size:8pt; color:#8a7f68; letter-spacing:0.6px; }
+  .doctotals .cur{ font-size:8pt; color:var(--muted); letter-spacing:0.6px; }
 
   /* product render, matching the image + caption on the July 2026 proposals */
   .docimg{ margin-top:20px; text-align:center; }
@@ -516,9 +522,9 @@
   /* signature strip */
   .sigs{ display:flex; gap:26px; margin-top:26px; }
   .sigs .sig{ flex:1; }
-  .sigs .sline{ border-bottom:1px solid #8a7f68; height:0.34in; }
+  .sigs .sline{ border-bottom:1px solid var(--muted); height:0.34in; }
   .sigs .slabel{ font-family:"Big Shoulders Text",sans-serif; font-weight:700; font-size:7.4pt;
-    letter-spacing:1.1px; text-transform:uppercase; color:#8a7f68; margin-top:4px; display:block; }
+    letter-spacing:1.1px; text-transform:uppercase; color:var(--muted); margin-top:4px; display:block; }
   .closing{ margin-top:22px; font-size:9.2pt; line-height:1.55; }
   .closing .who{ font-family:"Big Shoulders",sans-serif; font-size:13pt; letter-spacing:0.7px;
     color:#7C2629; margin-top:14px; }
@@ -527,18 +533,74 @@
   /* sheet footer */
   .sheetfoot{ margin-top:12px; border-top:1px solid #D9A510; padding-top:4px;
     display:flex; justify-content:space-between; gap:14px;
-    font-size:7.6pt; color:#8a7f68; letter-spacing:0.4px; }
+    font-size:7.6pt; color:var(--muted); letter-spacing:0.4px; }
   .sheetfoot .fr{ font-family:"IBM Plex Mono",monospace; }
 
   .stamp{ position:absolute; top:0.5in; right:0.62in; font-family:"Big Shoulders",sans-serif;
     font-size:22pt; letter-spacing:3px; color:rgba(162,59,30,0.16); transform:rotate(-11deg);
     text-transform:uppercase; pointer-events:none; }
 
+  /* ---------- dark mode (whole app) ---------- */
+  /* Toggled from the header; preference saved per user account
+     (odin_state/userPrefs, same shared doc Odin/Kairos/Kubera all already
+     touch for reminders) so it follows them to any machine. Kubera is fully
+     office-facing, so this covers the whole app -- unlike Kairos, which
+     scopes it to the admin panel only. The printable sheet itself (the
+     quote/pack-list "paper") is deliberately NOT touched here -- see the
+     reset inside @media print below, which keeps printed documents looking
+     the same regardless of on-screen theme. */
+  :root[data-theme="dark"]{
+    --ink:          #F2ECDD;
+    --paper:        #1C1918;
+    --paper-dim:    #272322;
+    --card:         #2E2926;
+    --line:         rgba(242,236,221,0.14);
+    --muted:        #B7A98C;
+    --oxblood:      #D97A52;
+    --oxblood-dark: #B8603C;
+    --oxblood-deep: #8C4A2E;
+    --olive:        #A9C27C;
+    --olive-dim:    #2E3324;
+    --rust:         #E3785C;
+    --rust-dim:     #3A241F;
+    --steel:        #8FB3D9;
+    --steel-dim:    #233240;
+    --gold-dim:     #E0B548;
+    --input-bg:     #332E2C;
+    --inactive-bg:  #3A3632;
+    --inactive-text:#9C9284;
+    --draft-bg:     #3A3632;
+    --warn-bg:      #3A2E12;
+    --warn-text:    #E6C36A;
+  }
+  .theme-toggle{
+    display:inline-flex; align-items:center; gap:5px;
+    padding:5px 10px; border-radius:8px;
+    border:1px solid rgba(221,165,8,0.4);
+    color:var(--shop-gold-light); background:rgba(0,0,0,0.25);
+    font-family:var(--display-text); font-weight:700; font-size:12px;
+    text-transform:uppercase; letter-spacing:0.4px;
+    cursor:pointer; white-space:nowrap; line-height:1;
+  }
+  .theme-toggle:hover{ background:rgba(0,0,0,0.4); }
+
   /* ---------- print ---------- */
   /* Bottom margin reserved so every physical page - not just the one the
      content happens to end on - leaves room for the fixed footer below. */
   @page{ size: letter; margin: 0 0 0.55in 0; }
   @media print{
+    /* Printed quotes/pack lists must look the same regardless of on-screen
+       theme - reset every token a dark-mode user's browser may have
+       remapped back to its light/paper value before anything prints. */
+    :root{
+      --ink:#241811; --paper:#F4EEE1; --paper-dim:#E6DCC5; --card:#FBF7EC;
+      --line:rgba(36,24,17,0.14); --muted:#8a7f68; --oxblood:#6D1708;
+      --oxblood-dark:#4E1005; --oxblood-deep:#320A03; --olive:#5B6B3F;
+      --olive-dim:#EEF1E4; --rust:#A23B1E; --rust-dim:#F7E6DE;
+      --steel:#3B5169; --steel-dim:#E4EAF0; --gold-dim:#AD8007;
+      --input-bg:#fff; --inactive-bg:#eee; --inactive-text:#999;
+      --draft-bg:#ece7da; --warn-bg:#FBF3DC; --warn-text:#7a5c12;
+    }
     html,body{ background:#fff !important; }
     .app-chrome{ display:none !important; }
     .docviewer{ background:#fff !important; padding:0 !important; box-shadow:none !important; overflow:visible !important; }
@@ -571,13 +633,14 @@
       <div class="wordmark">
         <img class="logo-img" src="data:image/png;base64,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" alt="Lanko">
         <span class="divider"></span>
-        <small data-app-version>Kubera 26.22</small>
+        <small data-app-version>Kubera 26.23</small>
       </div>
       <div class="topbar-right">
         <div class="synclamp" id="synclamp"><span class="bulb"></span><span id="synctext">Connecting</span></div>
-        <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos<span class="al-sub">Timeclock</span></a>
-        <a class="aengus-link" href="odin.html" title="Open Odin">Odin<span class="al-sub">Projects</span></a>
-        <a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">Aengus<span class="al-sub">Overview</span></a>
+        <button class="theme-toggle" id="themeToggleBtn" type="button" title="Toggle dark mode">&#127769; Dark</button>
+        <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos</a>
+        <a class="aengus-link" href="odin.html" title="Open Odin">Odin</a>
+        <a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">&#8962;<span class="txt"> Aengus</span></a>
       </div>
     </header>
     <nav class="tabs" id="tabs"></nav>
@@ -615,10 +678,10 @@
     letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:6px; }
   #authgate h1{ font-family:var(--display); font-weight:800; font-size:27px; line-height:1;
     margin:0 0 6px; text-transform:uppercase; letter-spacing:0.01em; color:var(--oxblood); }
-  #authgate p.sub{ font-family:var(--body); font-size:13px; color:#8a7f68;
+  #authgate p.sub{ font-family:var(--body); font-size:13px; color:var(--muted);
     margin:0 0 18px; line-height:1.5; }
   #authgate label{ display:block; font-family:var(--display-text); font-weight:700; font-size:11.5px;
-    text-transform:uppercase; letter-spacing:0.07em; color:#7a6f5c; margin:0 0 5px; }
+    text-transform:uppercase; letter-spacing:0.07em; color:var(--muted); margin:0 0 5px; }
   #authgate input{ width:100%; font-family:var(--body); font-size:15px; padding:10px 12px;
     border:1.5px solid var(--line); border-radius:4px; background:var(--paper);
     color:var(--ink); margin-bottom:14px; }
@@ -637,7 +700,7 @@
   #whoami{ position:fixed; left:12px; bottom:12px; z-index:900;
     font-family:var(--mono); font-size:10.5px; letter-spacing:0.04em;
     background:var(--card); border:1px solid var(--line); border-radius:999px;
-    padding:5px 12px; color:#8a7f68; display:flex; gap:9px; align-items:center;
+    padding:5px 12px; color:var(--muted); display:flex; gap:9px; align-items:center;
     box-shadow:0 2px 8px rgba(36,24,17,0.08); }
   #whoami[hidden]{ display:none; }
   #whoami button{ font-family:var(--display-text); font-weight:700; font-size:10.5px;
@@ -673,7 +736,7 @@
   }
   /* The one place this app's version lives. The <title>, the header chip and any
      [data-app-version] element are rewritten from it on load. */
-  var APP_VERSION = '26.22';
+  var APP_VERSION = '26.23';
   document.addEventListener('DOMContentLoaded', function(){
     document.title = document.title.replace(/\d+\.\d+\s*$/, APP_VERSION);
     Array.prototype.forEach.call(document.querySelectorAll('[data-app-version]'), function(el){
@@ -812,7 +875,45 @@
   var FS_COLLECTION = 'mercury_state';
   function fsDoc(key){ return firebaseDb.collection(FS_COLLECTION).doc(key); }
 
-  var state = { company:null, customers:[], quotes:[], packs:[], archive:[], counters:null, settings:null };
+  var state = { company:null, customers:[], quotes:[], packs:[], archive:[], counters:null, settings:null, darkMode:false };
+
+  /* ---------------- dark mode ----------------
+     Preference lives in odin_state/userPrefs (the same shared doc Odin,
+     Kubera and Kairos all already touch for reminders), keyed by a
+     sanitized version of the signed-in office user's email, so it follows
+     them to any machine rather than being per-device. */
+  function themeKey(email){ return String(email||'').toLowerCase().replace(/[^a-z0-9]/g,'_'); }
+  function applyTheme(dark){
+    state.darkMode = dark;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var btn = document.getElementById('themeToggleBtn');
+    if(btn) btn.innerHTML = dark ? '&#9728;&#65039; Light' : '&#127769; Dark';
+  }
+  function loadThemePref(){
+    var u = firebase.auth().currentUser;
+    var email = (u && !u.isAnonymous && u.email) || null;
+    if(!email) return;
+    firebaseDb.collection('odin_state').doc('userPrefs').get().then(function(snap){
+      var map = (snap.exists && snap.data().value) || {};
+      applyTheme(map[themeKey(email)] === 'dark');
+    }).catch(function(e){ console.warn('theme pref load failed', e); });
+  }
+  function toggleTheme(){
+    applyTheme(!state.darkMode);
+    var u = firebase.auth().currentUser;
+    var email = (u && !u.isAnonymous && u.email) || null;
+    if(!email) return;
+    var ref = firebaseDb.collection('odin_state').doc('userPrefs');
+    ref.get().then(function(snap){
+      var map = (snap.exists && snap.data().value) || {};
+      map[themeKey(email)] = state.darkMode ? 'dark' : 'light';
+      return ref.set({ value:map, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }).catch(function(e){ console.error('theme pref save failed', e); });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('themeToggleBtn');
+    if(btn) btn.addEventListener('click', toggleTheme);
+  });
   var loaded = {};
   var view = { tab:'quotes', mode:'list', id:null, rev:null, search:'', dirty:null, err:'',
     dirtyBaseline:null, dirtyBaselineId:null, qSort:{ key:'num', dir:-1 } };
@@ -2493,7 +2594,7 @@
 
     var missing = missingAddressCount();
     if(missing >= 3 && seedHasAddresses()){
-      h += '<div class="card" style="border-color:var(--gold-dim);background:#FBF3DC">' +
+      h += '<div class="card" style="border-color:var(--gold-dim);background:var(--warn-bg)">' +
         '<div style="font-family:var(--display-text);font-weight:700;color:var(--oxblood);margin-bottom:4px">' +
           missing + ' customers have no address on file</div>' +
         '<div class="hint" style="margin-bottom:10px">The addresses were read out of your quote PDFs. ' +
@@ -2667,7 +2768,7 @@
         '<div style="display:flex;gap:10px"><button class="btn dark" id="sSave">Save</button></div></div>' +
 
       (missing.length ?
-        '<div class="card" style="border-color:var(--gold-dim);background:#FBF3DC">' +
+        '<div class="card" style="border-color:var(--gold-dim);background:var(--warn-bg)">' +
           '<div style="font-family:var(--display-text);font-weight:700;color:var(--oxblood);margin-bottom:4px">' +
           'Finish the letterhead</div><div class="hint">Every quote and pack list prints this block at the top. Still needed: ' +
           esc(missing.join(', ')) + '. I have left these blank rather than guess at them.</div></div>' : '') +
@@ -3895,7 +3996,7 @@
         '</div>' +
         '<div class="printtip">Read from the original PDF and laid out fresh, so the wording is theirs and the type is ours. Nothing in Drive is touched. Before printing: destination <b>Save as PDF</b>, paper <b>Letter</b>, margins <b>None</b>, and switch <b>Headers and footers</b> off (under "More settings") -- your browser remembers this after the first time.</div>' +
         (a.reconciled === false && num(a.subtotal) ?
-          '<div class="card noprint" style="border-color:var(--gold-dim);background:#FBF3DC;margin-bottom:12px">' +
+          '<div class="card noprint" style="border-color:var(--gold-dim);background:var(--warn-bg);margin-bottom:12px">' +
           '<div class="hint"><b>Worth checking against the original.</b> The lines read out of this one come to ' +
           money((a.items||[]).reduce(function(t,i){ return t + num(i.qty)*num(i.unitPrice); },0), a.currency) +
           ', but the printed subtotal was ' + money(a.subtotal, a.currency) + '. ' +
@@ -3923,7 +4024,7 @@
           'Everything known about it came from the file name.</div>' +
           '<table class="datatable"><tbody>' +
           known.map(function(k){
-            return '<tr><td style="width:150px;color:#8a7f68">'+esc(k[0])+'</td><td><b>'+esc(k[1])+'</b></td></tr>';
+            return '<tr><td style="width:150px;color:var(--muted)">'+esc(k[0])+'</td><td><b>'+esc(k[1])+'</b></td></tr>';
           }).join('') + '</tbody></table>' +
           (url ? '' : '<div class="hint" style="margin-top:12px">No Drive link stored. Re-add this file name with its file id to link it.</div>') +
         '</div></div>';
@@ -4969,6 +5070,8 @@
   document.getElementById('stage').innerHTML =
     '<div class="wrap"><div class="empty-state"><b>Loading</b>Fetching quotes from the shop database.</div></div>';
   lamp('saving','Connecting');
+
+  firebaseAuthReady.then(loadThemePref);
 
   firebaseAuthReady.then(function(){
     return Promise.all([
