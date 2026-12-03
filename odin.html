@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lanko Odin Projects 26.43</title>
+<title>Lanko Odin Projects 26.44</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;800&family=Big+Shoulders+Text:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Jura:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +29,9 @@
     --steel:        #3B5169;
     --steel-dim:    #E4E9EF;
     --line:         #D8CCB2;
+    --muted:        #8a7f68;
+    --input-bg:     #fff;
+    --goldpill-bg:  #F3E7C6;
 
     /* Shop-dark palette, scoped to the header only, matching Kairos's chrome
        (Kairos 26.2 brand refresh). The rest of the app keeps the light tokens
@@ -98,7 +101,7 @@
      header-wide jump-to-anything search. */
   .toolbar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
   .searchbox{ flex:1; min-width:180px; font-family:var(--body); font-size:13.5px; padding:9px 12px;
-    border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    border-radius:8px; border:1px solid var(--line); background:var(--input-bg); color:var(--ink); }
   #lamp{ display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; color:var(--shop-gray); }
   #lamp .dot{ width:9px; height:9px; border-radius:50%; background:#666; }
   #lamp.on .dot{ background:#7DB25A; } #lamp.saving .dot{ background:var(--shop-gold); }
@@ -112,7 +115,7 @@
     gap:16px; flex-wrap:wrap; margin-bottom:16px; }
   .section-head h1{ font-family:var(--display); font-weight:800; font-size:30px;
     letter-spacing:1.2px; text-transform:uppercase; margin:0; color:var(--oxblood); }
-  .section-head .sub{ font-size:12.5px; color:#8a7f68; margin-top:4px; }
+  .section-head .sub{ font-size:12.5px; color:var(--muted); margin-top:4px; }
 
   .card{ background:var(--card); border:1px solid var(--line); border-radius:10px;
     padding:18px 20px; margin-bottom:16px; }
@@ -131,10 +134,10 @@
   @media (max-width:860px){ .g2,.g3,.g4{ grid-template-columns:1fr; } }
   .field{ display:flex; flex-direction:column; gap:5px; min-width:0; }
   .field label{ font-family:var(--display-text); font-size:10.5px; text-transform:uppercase;
-    letter-spacing:1px; font-weight:700; color:#7a6f5c; }
+    letter-spacing:1px; font-weight:700; color:var(--muted); }
   .field input, .field select, .field textarea{
     font-family:var(--body); font-size:13.5px; padding:8px 10px; border:1px solid var(--line);
-    border-radius:6px; background:#fff; color:var(--ink); width:100%; }
+    border-radius:6px; background:var(--input-bg); color:var(--ink); width:100%; }
   .field input.mono{ font-family:var(--mono); font-size:13px; }
   .field textarea{ resize:vertical; min-height:64px; line-height:1.5; }
 
@@ -150,7 +153,7 @@
 
   table.rows{ width:100%; border-collapse:collapse; }
   table.rows th{ text-align:left; font-family:var(--display-text); font-size:10.5px;
-    text-transform:uppercase; letter-spacing:1px; color:#7a6f5c; padding:6px 8px;
+    text-transform:uppercase; letter-spacing:1px; color:var(--muted); padding:6px 8px;
     border-bottom:2px solid var(--line); }
   table.rows td{ padding:9px 8px; border-bottom:1px solid rgba(36,24,17,0.08); vertical-align:middle; }
   /* The projects list's Due column was getting squeezed by the old wide
@@ -166,19 +169,19 @@
   .pill.awaiting{ background:var(--rust-dim); color:var(--rust); }
   .pill.initiated,.pill.procurement{ background:var(--steel-dim); color:var(--steel); }
   .pill.ready,.pill.production{ background:var(--olive-dim); color:var(--olive); }
-  .pill.ship,.pill.shipped{ background:#F3E7C6; color:var(--gold-dim); }
-  .pill.closed{ background:var(--paper-dim); color:#7a6f5c; }
+  .pill.ship,.pill.shipped{ background:var(--goldpill-bg); color:var(--gold-dim); }
+  .pill.closed{ background:var(--paper-dim); color:var(--muted); }
   .pill.warn{ background:var(--rust-dim); color:var(--rust); }
   .pill.ok{ background:var(--olive-dim); color:var(--olive); }
   /* reminder categories -- four to start, matching the shop's own grouping */
   .pill.cat-PROCUREMENT{ background:var(--steel-dim); color:var(--steel); }
   .pill.cat-OPERATIONS{ background:var(--olive-dim); color:var(--olive); }
-  .pill.cat-SCHEDULING{ background:#F3E7C6; color:var(--gold-dim); }
-  .pill.cat-OTHER{ background:var(--paper-dim); color:#7a6f5c; }
-  .pill.po-draft{ background:var(--paper-dim); color:#7a6f5c; }
+  .pill.cat-SCHEDULING{ background:var(--goldpill-bg); color:var(--gold-dim); }
+  .pill.cat-OTHER{ background:var(--paper-dim); color:var(--muted); }
+  .pill.po-draft{ background:var(--paper-dim); color:var(--muted); }
   .pill.po-pending_review{ background:var(--rust-dim); color:var(--rust); }
   .pill.po-sent{ background:var(--steel-dim); color:var(--steel); }
-  .pill.po-partial{ background:#F3E7C6; color:var(--gold-dim); }
+  .pill.po-partial{ background:var(--goldpill-bg); color:var(--gold-dim); }
   .pill.po-received{ background:var(--olive-dim); color:var(--olive); }
 
   /* calendar tab - project due dates + PO expected dates, same grid/chip
@@ -188,13 +191,13 @@
   .cal-toolbar h2{ font-family:var(--display); font-size:22px; font-weight:800; color:var(--oxblood); margin:0; }
   .cal-nav{ display:flex; gap:8px; align-items:center; }
   .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
-  .cal-dow{ font-family:var(--display-text); font-size:11px; text-transform:uppercase; letter-spacing:0.4px; color:#8a7f68; text-align:center; padding-bottom:4px; }
+  .cal-dow{ font-family:var(--display-text); font-size:11px; text-transform:uppercase; letter-spacing:0.4px; color:var(--muted); text-align:center; padding-bottom:4px; }
   .cal-cell{ background:var(--card); border:1px solid var(--line); border-radius:8px; min-height:74px; padding:6px; }
   .cal-cell.other-month{ background:var(--paper-dim); opacity:0.55; }
   .cal-cell.today{ border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold); }
-  .cal-daynum{ font-family:var(--mono); font-size:11px; color:#8a7f68; margin-bottom:4px; }
+  .cal-daynum{ font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:4px; }
   .cal-chip{ display:block; font-family:var(--display-text); font-size:10px; font-weight:700; padding:2px 6px; border-radius:5px; margin-bottom:3px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; border:none; width:100%; text-align:left; }
-  .cal-legend{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px; font-family:var(--display-text); font-size:11.5px; color:#7a6f5c; }
+  .cal-legend{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px; font-family:var(--display-text); font-size:11.5px; color:var(--muted); }
   .cal-legend span{ display:inline-flex; align-items:center; gap:5px; }
   .cal-legend i{ width:10px; height:10px; border-radius:3px; display:inline-block; }
   tr.rem-done td{ color:#a89e8a; }
@@ -214,12 +217,12 @@
   /* items tables (editor) */
   table.items{ width:100%; border-collapse:collapse; }
   table.items th{ text-align:left; font-family:var(--display-text); font-size:10.5px;
-    text-transform:uppercase; letter-spacing:1px; color:#7a6f5c; padding:5px 6px;
+    text-transform:uppercase; letter-spacing:1px; color:var(--muted); padding:5px 6px;
     border-bottom:2px solid var(--line); }
   table.items td{ padding:5px 6px; vertical-align:top; border-bottom:1px solid rgba(36,24,17,0.07); }
   table.items input, table.items select, table.items textarea{
     font-family:var(--body); font-size:13px; padding:6px 8px; border:1px solid var(--line);
-    border-radius:5px; background:#fff; width:100%; }
+    border-radius:5px; background:var(--input-bg); width:100%; }
   table.items textarea{ resize:vertical; min-height:32px; line-height:1.4; }
   .c-qty{ width:64px; } .c-unit{ width:64px; } .c-part{ width:118px; }
   .c-price{ width:96px; } .c-date{ width:132px; } .c-sel{ width:128px; }
@@ -233,22 +236,22 @@
   .proctable .c-qty{ width:52px; }
   .proctable .c-date{ width:118px; }
   .proctable .c-blocks{ width:200px; }
-  .iconbtn{ border:1px solid var(--line); background:#fff; border-radius:5px; padding:4px 8px;
-    cursor:pointer; font-family:var(--mono); font-size:11px; color:#7a6f5c; }
+  .iconbtn{ border:1px solid var(--line); background:var(--input-bg); border-radius:5px; padding:4px 8px;
+    cursor:pointer; font-family:var(--mono); font-size:11px; color:var(--muted); }
   .iconbtn.danger{ color:var(--rust); border-color:var(--rust-dim); }
 
   /* operation chips */
   .ops{ display:flex; flex-wrap:wrap; gap:4px; }
   .op{ font-family:var(--mono); font-size:10px; padding:2px 7px; border-radius:4px;
-    border:1px solid var(--line); background:#fff; color:#7a6f5c; cursor:pointer; user-select:none; }
+    border:1px solid var(--line); background:var(--input-bg); color:var(--muted); cursor:pointer; user-select:none; }
   .op.on{ background:var(--oxblood); color:var(--gold-light); border-color:var(--oxblood-dark); }
   .op.ro{ cursor:default; }
   .op.ro.on{ background:var(--steel); border-color:var(--steel); color:#fff; }
 
   /* budget grid */
   .budget{ display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:10px; }
-  .budget .b{ background:#fff; border:1px solid var(--line); border-radius:7px; padding:8px 10px; }
-  .budget .b label{ display:block; font-family:var(--mono); font-size:10.5px; color:#7a6f5c; margin-bottom:4px; }
+  .budget .b{ background:var(--input-bg); border:1px solid var(--line); border-radius:7px; padding:8px 10px; }
+  .budget .b label{ display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-bottom:4px; }
   .budget .b input{ width:100%; border:none; font-family:var(--mono); font-size:15px; color:var(--ink);
     padding:0; background:none; }
   .budget .b input:focus{ outline:none; }
@@ -279,9 +282,9 @@
     letter-spacing:2px; text-transform:uppercase; color:var(--gold-dim); }
   #authgate h1{ font-family:var(--display); font-weight:800; font-size:27px; line-height:1;
     letter-spacing:1.4px; text-transform:uppercase; color:var(--oxblood); margin:6px 0 4px; }
-  #authgate p.sub{ font-size:13px; color:#8a7f68; margin:0 0 18px; }
+  #authgate p.sub{ font-size:13px; color:var(--muted); margin:0 0 18px; }
   #authgate label{ display:block; font-family:var(--display-text); font-weight:700; font-size:11.5px;
-    letter-spacing:1px; text-transform:uppercase; color:#7a6f5c; margin:12px 0 5px; }
+    letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:12px 0 5px; }
   #authgate input{ width:100%; font-family:var(--body); font-size:14px; padding:9px 11px;
     border:1px solid var(--line); border-radius:6px; }
   #authgate .err{ color:var(--rust); font-size:12.5px; margin-top:10px; min-height:16px; }
@@ -344,12 +347,63 @@
      Lanko document reads as a Lanko document whichever app printed it. */
   .sheetfoot{ margin-top:12px; border-top:1px solid #D9A510; padding-top:4px;
     display:flex; justify-content:space-between; gap:14px;
-    font-size:7.6pt; color:#8a7f68; letter-spacing:0.4px; }
+    font-size:7.6pt; color:var(--muted); letter-spacing:0.4px; }
   .sheetfoot .fr{ font-family:"IBM Plex Mono",monospace; }
+
+  /* ---------- dark mode (whole app) ---------- */
+  /* Toggled from the header; preference saved per user account
+     (odin_state/userPrefs, same shared doc Odin/Kairos/Kubera all already
+     touch for reminders) so it follows them to any machine. Odin is fully
+     office-facing, so this covers the whole app. The printable PO sheet
+     itself is deliberately NOT touched here -- see the reset inside
+     @media print below, which keeps printed POs looking the same
+     regardless of on-screen theme. */
+  :root[data-theme="dark"]{
+    --ink:          #F2ECDD;
+    --paper:        #1C1918;
+    --paper-dim:    #272322;
+    --card:         #2E2926;
+    --line:         rgba(242,236,221,0.14);
+    --muted:        #B7A98C;
+    --oxblood:      #D97A52;
+    --oxblood-dark: #B8603C;
+    --oxblood-deep: #8C4A2E;
+    --olive:        #A9C27C;
+    --olive-dim:    #2E3324;
+    --rust:         #E3785C;
+    --rust-dim:     #3A241F;
+    --steel:        #8FB3D9;
+    --steel-dim:    #233240;
+    --gold-dim:     #E0B548;
+    --input-bg:     #332E2C;
+    --goldpill-bg:  #4A3B14;
+  }
+  :root[data-theme="dark"] tr.rem-done td{ color:#8A8070; }
+  .theme-toggle{
+    display:inline-flex; align-items:center; gap:5px;
+    padding:5px 10px; border-radius:8px;
+    border:1px solid rgba(221,165,8,0.4);
+    color:var(--shop-gold-light); background:rgba(0,0,0,0.25);
+    font-family:var(--display-text); font-weight:700; font-size:12px;
+    text-transform:uppercase; letter-spacing:0.4px;
+    cursor:pointer; white-space:nowrap; line-height:1;
+  }
+  .theme-toggle:hover{ background:rgba(0,0,0,0.4); }
+
   /* Bottom margin reserved so every physical page - not just the one the
      content happens to end on - leaves room for the fixed footer below. */
   @page{ size: letter; margin: 0 0 0.55in 0; }
   @media print{
+    /* Printed POs must look the same regardless of on-screen theme - reset
+       every token a dark-mode user's browser may have remapped back to its
+       light/paper value before anything prints. */
+    :root{
+      --ink:#241811; --paper:#F4EEE1; --paper-dim:#E6DCC5; --card:#FBF7EC;
+      --line:#D8CCB2; --muted:#8a7f68; --oxblood:#6D1708; --oxblood-dark:#4E1005;
+      --oxblood-deep:#320A03; --olive:#5B6B3F; --olive-dim:#EEF1E4; --rust:#A23B1E;
+      --rust-dim:#F7E6DE; --steel:#3B5169; --steel-dim:#E4E9EF; --gold-dim:#AD8007;
+      --input-bg:#fff; --goldpill-bg:#F3E7C6;
+    }
     html,body{ background:#fff !important; }
     .app-chrome, .docbar, #toast, .modal-back{ display:none !important; }
     .docviewer{ background:#fff !important; padding:0 !important; box-shadow:none !important; overflow:visible !important; }
@@ -408,11 +462,12 @@
       <div class="wordmark">
         <img class="logo-img" src="data:image/png;base64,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" alt="Lanko">
         <span class="divider"></span>
-        <small data-app-version>Odin 26.42</small>
+        <small data-app-version>Odin 26.44</small>
       </div>
       <nav id="nav"></nav>
       <div class="spacer"></div>
       <div id="lamp"><span class="dot"></span><span id="lampTxt">Connecting</span></div>
+      <button class="theme-toggle" id="themeToggleBtn" type="button" title="Toggle dark mode">&#127769; Dark</button>
       <div id="whoami"><span id="whoTxt"></span><button id="signOut">Sign out</button></div>
       <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos<span class="al-sub">Timeclock</span></a>
       <a class="aengus-link" href="kubera.html" title="Open Kubera">Kubera<span class="al-sub">Quotes</span></a>
@@ -450,7 +505,7 @@
   }
   /* The one place this app's version lives. The <title>, the header chip and any
      [data-app-version] element are rewritten from it on load. */
-  var APP_VERSION = '26.43';
+  var APP_VERSION = '26.44';
   document.addEventListener('DOMContentLoaded', function(){
     document.title = document.title.replace(/\d+\.\d+\s*$/, APP_VERSION);
     Array.prototype.forEach.call(document.querySelectorAll('[data-app-version]'), function(el){
@@ -498,7 +553,45 @@
   };
 
   /* ---------------- state ---------------- */
-  var state = { projects:[], vendors:[], pos:[], counters:null, settings:null, receipts:[], reminders:[], kairosEntries:[], kairosLoaded:false, users:[], calendarMonth:null };
+  var state = { projects:[], vendors:[], pos:[], counters:null, settings:null, receipts:[], reminders:[], kairosEntries:[], kairosLoaded:false, users:[], calendarMonth:null, darkMode:false };
+
+  /* ---------------- dark mode ----------------
+     Preference lives in odin_state/userPrefs (the same shared doc Odin,
+     Kubera and Kairos all already touch for reminders), keyed by a
+     sanitized version of the signed-in office user's email, so it follows
+     them to any machine rather than being per-device. */
+  function themeKey(email){ return String(email||'').toLowerCase().replace(/[^a-z0-9]/g,'_'); }
+  function applyTheme(dark){
+    state.darkMode = dark;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var btn = document.getElementById('themeToggleBtn');
+    if(btn) btn.innerHTML = dark ? '&#9728;&#65039; Light' : '&#127769; Dark';
+  }
+  function loadThemePref(){
+    var u = firebase.auth().currentUser;
+    var email = (u && !u.isAnonymous && u.email) || null;
+    if(!email) return;
+    fsDoc('userPrefs').get().then(function(snap){
+      var map = (snap.exists && snap.data().value) || {};
+      applyTheme(map[themeKey(email)] === 'dark');
+    }).catch(function(e){ console.warn('theme pref load failed', e); });
+  }
+  function toggleTheme(){
+    applyTheme(!state.darkMode);
+    var u = firebase.auth().currentUser;
+    var email = (u && !u.isAnonymous && u.email) || null;
+    if(!email) return;
+    var ref = fsDoc('userPrefs');
+    ref.get().then(function(snap){
+      var map = (snap.exists && snap.data().value) || {};
+      map[themeKey(email)] = state.darkMode ? 'dark' : 'light';
+      return ref.set({ value:map, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }).catch(function(e){ console.error('theme pref save failed', e); });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('themeToggleBtn');
+    if(btn) btn.addEventListener('click', toggleTheme);
+  });
   var calItemsIndex = {}; // calendar chip id -> {date,label,color,onOpen}, rebuilt each render
 
   /* ---------------- roles & approval ----------------
@@ -2272,7 +2365,7 @@
       '</div>' +
       '<div style="margin-top:12px">' +
         '<label style="display:block;font-family:var(--display-text);font-size:10.5px;text-transform:uppercase;' +
-        'letter-spacing:1px;font-weight:700;color:#7a6f5c;margin-bottom:6px;">Category</label>' +
+        'letter-spacing:1px;font-weight:700;color:var(--muted);margin-bottom:6px;">Category</label>' +
         '<div class="ops" id="remCatChips">' + REM_CATS.map(function(c,i){
           return '<span class="op'+(i===0?' on':'')+'" data-remcat="'+c[0]+'">'+c[1]+'</span>';
         }).join('') + '</div>' +
@@ -2564,6 +2657,7 @@
       gate.hidden = true;
       document.getElementById('whoTxt').textContent = u.email || '';
       listen();
+      loadThemePref();
     } else {
       gate.hidden = false;
       document.getElementById('whoTxt').textContent = '';
