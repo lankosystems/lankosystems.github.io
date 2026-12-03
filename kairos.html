@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Lanko Kairos Timeclock 26.23</title>
+<title>Lanko Kairos Timeclock 26.24</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;800&family=Big+Shoulders+Text:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Jura:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@
     --rust-dim:     #F7E6DE;
     --steel:        #3B5169;
     --line: rgba(36,24,17,0.14);
+    --muted:         #8a7f68;
 
     /* 26.2 brand refresh (2026 mark): exact values sampled from the new logo file.
        Scoped to employee-facing screens only (rack, action view, PIN, stamp,
@@ -288,17 +289,16 @@
     padding:4px 10px; border-radius:20px;
   }
   .aengus-link{
-    display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-    padding:4px 10px; border-radius:8px;
+    display:inline-flex; align-items:center; gap:5px;
+    padding:5px 10px; border-radius:8px;
     border:1px solid rgba(217,161,37,0.35);
     color:var(--gold-dim); background:rgba(0,0,0,0.12);
     font-family:var(--display-text); font-weight:700; font-size:12px;
     text-transform:uppercase; letter-spacing:0.4px; text-decoration:none;
-    white-space:nowrap; line-height:1.25; text-align:center;
+    white-space:nowrap; line-height:1;
   }
-  .aengus-link .al-sub{ font-size:9px; font-weight:600; letter-spacing:0.3px; opacity:0.72; }
   .aengus-link:hover{ background:rgba(0,0,0,0.24); color:var(--gold-light); }
-  @media (max-width:700px){ .aengus-link .al-sub{ display:none; } .aengus-link{ padding:6px 8px; } }
+  @media (max-width:700px){ .aengus-link .txt{ display:none; } .aengus-link{ padding:6px 8px; } }
   .admin-topbar-right{ display:flex; align-items:center; gap:10px; }
   .topbar-right{ display:flex; align-items:center; gap:22px; }
   .headclock{ font-family: var(--mono); text-align:right; color: var(--shop-cream); line-height:1.15; }
@@ -518,7 +518,7 @@
   .admin-tabs{ display:flex; gap:6px; flex-wrap:wrap; }
   .admin-tabs button{
     font-family:var(--display-text); font-weight:700; font-size:13px; letter-spacing:0.4px; text-transform:uppercase;
-    padding:9px 16px; border-radius:8px; border:1px solid transparent; background:transparent; color:#8a7f68; cursor:pointer;
+    padding:9px 16px; border-radius:8px; border:1px solid transparent; background:transparent; color:var(--muted); cursor:pointer;
   }
   .admin-tabs button.active{ background:var(--oxblood); color:var(--gold-light); }
   .admin-exit{ font-family:var(--display-text); font-weight:700; font-size:13px; color:var(--oxblood); background:transparent; border:1px solid var(--line); padding:9px 14px; border-radius:8px; cursor:pointer; }
@@ -527,25 +527,25 @@
   .admin-section-head h2{ font-family:var(--display); font-size:20px; color:var(--oxblood); margin:0; }
   .addbtn{ font-family:var(--display-text); font-weight:700; font-size:13px; background:var(--gold); color:var(--oxblood-deep); border:none; padding:10px 16px; border-radius:8px; cursor:pointer; }
   .datatable{ width:100%; border-collapse:collapse; background:var(--card); border-radius:10px; overflow:hidden; box-shadow:0 1px 0 var(--line); }
-  .datatable th{ text-align:left; font-family:var(--display-text); font-size:11px; text-transform:uppercase; letter-spacing:0.6px; color:#8a7f68; padding:10px 14px; background:var(--paper-dim); border-bottom:1px solid var(--line); }
+  .datatable th{ text-align:left; font-family:var(--display-text); font-size:11px; text-transform:uppercase; letter-spacing:0.6px; color:var(--muted); padding:10px 14px; background:var(--paper-dim); border-bottom:1px solid var(--line); }
   .datatable td{ padding:11px 14px; font-size:14px; border-bottom:1px solid var(--line); vertical-align:middle; }
   .datatable tr.inactive td{ color:#a89e8a; }
   .badge{ display:inline-block; font-family:var(--display-text); font-weight:700; font-size:10.5px; text-transform:uppercase; letter-spacing:0.4px; padding:3px 9px; border-radius:20px; }
   .badge.active{ background:var(--olive-dim); color:var(--olive); }
   .badge.inactive{ background:#eee; color:#999; }
-  .iconbtn{ border:none; background:transparent; cursor:pointer; font-size:13px; color:#8a7f68; font-family:var(--display-text); font-weight:700; text-decoration:underline; padding:2px 6px; }
+  .iconbtn{ border:none; background:transparent; cursor:pointer; font-size:13px; color:var(--muted); font-family:var(--display-text); font-weight:700; text-decoration:underline; padding:2px 6px; }
   .iconbtn.danger{ color:var(--rust); }
   .iconbtn:disabled{ color:#ccc; cursor:not-allowed; text-decoration:none; }
   .inlineform{ background:var(--paper-dim); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
   .field{ display:flex; flex-direction:column; gap:5px; }
-  .field label{ font-family:var(--display-text); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.4px; color:#8a7f68; }
+  .field label{ font-family:var(--display-text); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.4px; color:var(--muted); }
   .field input, .field select{ font-family:var(--body); font-size:14px; padding:9px 11px; border-radius:7px; border:1px solid var(--line); background:#fff; min-width:150px; }
   .field.err input{ border-color:var(--rust); }
   .formerr{ color:var(--rust); font-size:12px; font-weight:600; width:100%; }
   .formbtns{ display:flex; gap:8px; }
   .formbtns button{ font-family:var(--display-text); font-weight:700; font-size:13px; padding:9px 16px; border-radius:7px; border:none; cursor:pointer; }
   .formbtns .save{ background:var(--oxblood); color:var(--gold-light); }
-  .formbtns .cancel{ background:transparent; color:#8a7f68; border:1px solid var(--line); }
+  .formbtns .cancel{ background:transparent; color:var(--muted); border:1px solid var(--line); }
   .logfilters{ display:flex; gap:14px; align-items:flex-end; margin-bottom:18px; flex-wrap:wrap; }
   /* Employee-facing "my history" reuses the admin panel's light card + table styling
      (rather than the dark --shop-* theme) so the text has real contrast - the same
@@ -555,13 +555,40 @@
   .summary-cards{ display:flex; gap:12px; margin:6px 0 26px; flex-wrap:wrap; }
   .summary-card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; min-width:150px; }
   .summary-card .n{ font-family:var(--display); font-size:24px; color:var(--oxblood); font-weight:800; }
-  .summary-card .l{ font-family:var(--display-text); font-size:11px; text-transform:uppercase; letter-spacing:0.4px; color:#8a7f68; margin-top:2px; }
+  .summary-card .l{ font-family:var(--display-text); font-size:11px; text-transform:uppercase; letter-spacing:0.4px; color:var(--muted); margin-top:2px; }
   .summary-card.clickable{ cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
   .summary-card.clickable:hover{ transform:translateY(-2px); box-shadow:0 6px 14px -6px rgba(36,24,17,0.28); }
   .summary-card.clickable:active{ transform:translateY(0); }
   .summary-card.selected{ border-color:var(--oxblood); box-shadow:inset 0 0 0 2px var(--oxblood); }
   .subhead{ font-family:var(--display-text); font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.4px; color:var(--oxblood); margin:0 0 10px; }
-  .settingsnote{ color:#8a7f68; font-size:13px; max-width:480px; line-height:1.5; }
+  .settingsnote{ color:var(--muted); font-size:13px; max-width:480px; line-height:1.5; }
+
+  /* ---------- admin dark mode ---------- */
+  /* Toggled from the admin topbar; preference saved per user account
+     (odin_state/userPrefs) so it follows them to any machine. Scoped to
+     .admin-view only on purpose -- employee-facing screens (rack, action
+     view, screensaver) keep their own --shop-* tokens untouched. */
+  .admin-view[data-theme="dark"]{
+    --ink:          #F2ECDD;
+    --paper:        #1C1918;
+    --paper-dim:    #272322;
+    --card:         #2E2926;
+    --line:         rgba(242,236,221,0.14);
+    --muted:        #B7A98C;
+    --oxblood:      #D97A52;
+    --oxblood-dark: #B8603C;
+    --oxblood-deep: #8C4A2E;
+    --olive:        #A9C27C;
+    --olive-dim:    #2E3324;
+    --rust:         #E3785C;
+    --rust-dim:     #3A241F;
+  }
+  .admin-view[data-theme="dark"] .field input,
+  .admin-view[data-theme="dark"] .field select{ background:#332E2C; color:var(--ink); }
+  .admin-view[data-theme="dark"] .badge.inactive{ background:#3A3632; color:#9C9284; }
+  .admin-view[data-theme="dark"] .iconbtn:disabled{ color:#6B6256; }
+  .admin-view[data-theme="dark"] .datatable tr.inactive td{ color:#8A8070; }
+  .theme-toggle{ font-family:var(--display-text); font-weight:700; font-size:13px; color:var(--oxblood); background:transparent; border:1px solid var(--line); padding:9px 14px; border-radius:8px; cursor:pointer; }
 
   @media (max-width:700px){
     header.topbar{ padding:12px 16px; }
@@ -636,11 +663,11 @@
 .cal-toolbar h2{ font-family:var(--display); font-size:22px; font-weight:800; color:var(--oxblood); margin:0; }
 .cal-nav{ display:flex; gap:8px; align-items:center; }
 .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
-.cal-dow{ font-family:var(--display-text); font-size:11px; text-transform:uppercase; letter-spacing:0.4px; color:#8a7f68; text-align:center; padding-bottom:4px; }
+.cal-dow{ font-family:var(--display-text); font-size:11px; text-transform:uppercase; letter-spacing:0.4px; color:var(--muted); text-align:center; padding-bottom:4px; }
 .cal-cell{ background:var(--card); border:1px solid var(--line); border-radius:8px; min-height:74px; padding:6px; }
 .cal-cell.other-month{ background:var(--paper-dim); opacity:0.55; }
 .cal-cell.today{ border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold); }
-.cal-daynum{ font-family:var(--mono); font-size:11px; color:#8a7f68; margin-bottom:4px; }
+.cal-daynum{ font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:4px; }
 .cal-chip{ display:block; font-family:var(--display-text); font-size:10px; font-weight:700; padding:2px 6px; border-radius:5px; margin-bottom:3px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; border:none; width:100%; text-align:left; }
 </style>
 </head>
@@ -650,7 +677,7 @@
     <div class="wordmark">
       <img class="logo-img" src="data:image/png;base64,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" alt="Lanko">
       <span class="divider"></span>
-      <small data-app-version>Kairos 26.17</small>
+      <small data-app-version>Kairos 26.24</small>
     </div>
     <div class="topbar-right">
       <div class="headclock"><div class="time" id="hcTime">--:--</div><div class="date" id="hcDate">---</div></div>
@@ -712,7 +739,7 @@
   }
   /* The one place this app's version lives. The <title>, the header chip and any
      [data-app-version] element are rewritten from it on load. */
-  var APP_VERSION = '26.23';
+  var APP_VERSION = '26.24';
   document.addEventListener('DOMContentLoaded', function(){
     document.title = document.title.replace(/\d+\.\d+\s*$/, APP_VERSION);
     Array.prototype.forEach.call(document.querySelectorAll('[data-app-version]'), function(el){
@@ -861,7 +888,8 @@ timeOffDraftFrom:null, timeOffDraftTo:null, timeOffDraftPartial:false, timeOffDr
 calendarMonth:null,
 timeOffEditingId:null,
     lastInteractionAt: Date.now(),
-    screensaverActive:false
+    screensaverActive:false,
+    darkMode:false
   };
 
   /* ---------------- screensaver ----------------
@@ -1777,7 +1805,7 @@ function renderTimeOffRequest(){
     var editBtn = r.status==='approved' ? '<button class="iconbtn" data-action="timeoff-edit-open" data-id="'+r.id+'">Edit</button>' : '';
     return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);">'+
       '<div style="font-size:13px;"><b>'+esc(range)+'</b>'+(r.partial?' &middot; partial day':'')+
-      (r.note?'<div style="color:#8a7f68;margin-top:2px;">'+esc(r.note)+'</div>':'')+'</div>'+
+      (r.note?'<div style="color:var(--muted);margin-top:2px;">'+esc(r.note)+'</div>':'')+'</div>'+
       '<div style="white-space:nowrap;display:flex;align-items:center;gap:8px;">'+
       '<span style="font-family:var(--display-text);font-size:11px;font-weight:700;text-transform:uppercase;color:'+statusColor+';">'+statusLabel+'</span>'+
       editBtn+withdrawBtn+'</div></div>';
@@ -1898,7 +1926,7 @@ function renderCalendarTab(){
         var range = r.from===r.to ? fmtDateShort(r.from) : (fmtDateShort(r.from)+' \u2013 '+fmtDateShort(r.to));
         return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--olive);">'+
           '<div style="font-size:13px;"><b>'+esc(r.employeeName)+'</b> &mdash; '+esc(range)+(r.partial?' &middot; partial day':'')+
-          (r.note?'<div style="color:#8a7f68;margin-top:2px;">'+esc(r.note)+'</div>':'')+'</div>'+
+          (r.note?'<div style="color:var(--muted);margin-top:2px;">'+esc(r.note)+'</div>':'')+'</div>'+
           '<div style="white-space:nowrap;"><button class="iconbtn" data-action="timeoff-approve" data-id="'+r.id+'">Approve</button>'+
           '<button class="iconbtn" data-action="timeoff-deny" data-id="'+r.id+'">Deny</button></div></div>';
       }).join('')+
@@ -2360,7 +2388,7 @@ case 'timeoff-request': stage.innerHTML = renderTimeOffRequest(); break;
       case 'tasks': stage.innerHTML = renderTaskSelect(); break;
       case 'adminpin': stage.innerHTML = renderAdminPin(); break;
       case 'admin': stage.innerHTML = renderAdmin(); break;
-      default: stage.innerHTML = '<div class="center-stage"><div style="text-align:center;color:#8a7f68;font-family:var(--display-text);font-weight:700;">Loading&hellip;</div></div>';
+      default: stage.innerHTML = '<div class="center-stage"><div style="text-align:center;color:var(--muted);font-family:var(--display-text);font-weight:700;">Loading&hellip;</div></div>';
     }
     renderStampOverlay();
     renderScreensaverOverlay();
@@ -2646,7 +2674,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
       lunchBanner+
       '<div class="status-hero"><p class="greetname">'+esc(emp.name)+'</p>'+
       '<p class="statusline">On <b>'+esc(open.jobName)+'</b> since '+fmtTime(open.clockIn)+'</p>'+
-      (currentJob && currentJob.description ? '<p class="statusline" style="margin-top:4px;font-size:13px;color:#8a7f68;">'+esc(currentJob.description)+'</p>' : '')+
+      (currentJob && currentJob.description ? '<p class="statusline" style="margin-top:4px;font-size:13px;color:var(--muted);">'+esc(currentJob.description)+'</p>' : '')+
       '</div>'+
       '<div class="actionbtns">'+
         '<button class="bigbtn secondary" data-action="show-transfer">Transfer to another job</button>'+
@@ -2998,7 +3026,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
         '</tr>';
       var extraRow = '';
       if(en.flagged && en.flagNote){
-        extraRow += '<tr'+rowStyle+'><td colspan="6" style="padding-top:0;font-size:12px;color:#8a7f68;">&#8220;'+esc(en.flagNote)+'&#8221;</td></tr>';
+        extraRow += '<tr'+rowStyle+'><td colspan="6" style="padding-top:0;font-size:12px;color:var(--muted);">&#8220;'+esc(en.flagNote)+'&#8221;</td></tr>';
       }
       if(STATE.historyFlagOpenId===en.id){
         extraRow += '<tr><td colspan="6">'+
@@ -3303,14 +3331,15 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
   function tabBtn(id,label){ return '<button class="'+(STATE.adminTab===id?'active':'')+'" data-action="admin-tab" data-id="'+id+'">'+label+'</button>'; }
 
   function renderAdmin(){
-    return '<div class="admin-view"><div class="admin-topbar">'+
+    return '<div class="admin-view"'+(STATE.darkMode?' data-theme="dark"':'')+'><div class="admin-topbar">'+
       '<div class="admin-tabs">'+tabBtn('employees','Employees')+tabBtn('jobs','Jobs')+tabBtn('tasks','Tasks')+tabBtn('logtime','Log Time')+tabBtn('log','Daily Log')+tabBtn('calendar','Calendar')+tabBtn('settings','Settings')+'</div>'+
       '<div class="admin-topbar-right">'+
       (STATE.remAddOpen?'':'<button class="admin-exit" data-action="admin-rem-open">+ Add reminder</button>')+
       '<button class="admin-exit" data-action="exit-admin">Exit to Kairos '+APP_VERSION+'</button>'+
-      '<a class="aengus-link" href="odin.html" title="Open Odin">Odin<span class="al-sub">Projects</span></a>'+
-      '<a class="aengus-link" href="kubera.html" title="Open Kubera">Kubera<span class="al-sub">Quotes</span></a>'+
-      '<a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">Aengus<span class="al-sub">Overview</span></a></div>'+
+      '<button class="theme-toggle" data-action="toggle-theme" title="Toggle dark mode">'+(STATE.darkMode?'&#9728;&#65039; Light':'&#127769; Dark')+'</button>'+
+      '<a class="aengus-link" href="odin.html" title="Open Odin">Odin</a>'+
+      '<a class="aengus-link" href="kubera.html" title="Open Kubera">Kubera</a>'+
+      '<a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">&#8962;<span class="txt"> Aengus</span></a></div>'+
       '</div>'+
       renderAdminReminderPanel()+
       '<div class="admin-body">'+
@@ -3343,6 +3372,37 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
       '<div class="formbtns"><button class="save" data-action="admin-rem-save">Save</button>'+
       '<button class="cancel" data-action="admin-rem-cancel">Cancel</button></div></div>';
   }
+  /* ---------------- dark mode (admin panel only) ----------------
+     Preference lives in odin_state/userPrefs (the same shared doc Odin,
+     Kubera and Kairos all already touch for reminders), keyed by a
+     sanitized version of the signed-in office user's email, so it follows
+     them to any machine rather than being per-device. Only Ivan/Travis
+     ever reach the admin panel here, but the doc/shape is shared with the
+     other two apps so any office user's choice carries across the suite. */
+  function themeKey(email){ return String(email||'').toLowerCase().replace(/[^a-z0-9]/g,'_'); }
+  function currentThemeEmail(){ var u = firebase.auth().currentUser; return (u && !u.isAnonymous && u.email) || null; }
+  function loadThemePref(){
+    var email = currentThemeEmail();
+    if(!email) return;
+    firebaseDb.collection('odin_state').doc('userPrefs').get().then(function(snap){
+      var map = (snap.exists && snap.data().value) || {};
+      STATE.darkMode = map[themeKey(email)] === 'dark';
+      render();
+    }).catch(function(e){ console.warn('theme pref load failed', e); });
+  }
+  function toggleTheme(){
+    STATE.darkMode = !STATE.darkMode;
+    render();
+    var email = currentThemeEmail();
+    if(!email) return;
+    var ref = firebaseDb.collection('odin_state').doc('userPrefs');
+    ref.get().then(function(snap){
+      var map = (snap.exists && snap.data().value) || {};
+      map[themeKey(email)] = STATE.darkMode ? 'dark' : 'light';
+      return ref.set({ value:map, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }).catch(function(e){ console.error('theme pref save failed', e); });
+  }
+
   function saveAdminReminder(){
     var textEl = document.getElementById('remTextInput');
     var text = textEl.value.trim();
@@ -3379,13 +3439,13 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
         '<div class="field"><label>&nbsp;</label><label style="flex-direction:row;display:flex;align-items:center;gap:6px;font-weight:500;text-transform:none;font-size:13px;color:var(--ink);min-width:auto;">'+
         '<input id="empSourceHeaderCheckbox" type="checkbox" style="width:auto;" '+(es && es.hasHeader===false?'':'checked')+'> First row is a header</label></div>'+
         (STATE.employeeSourceError?'<div class="formerr">'+esc(STATE.employeeSourceError)+'</div>':'')+
-        '<div class="formerr" style="color:#8a7f68;font-weight:500;">If no PIN column is set, new people from the sheet start on the shared default PIN ('+DEFAULT_EMPLOYEE_PIN+') and are prompted to set their own the first time they log in.</div>'+
+        '<div class="formerr" style="color:var(--muted);font-weight:500;">If no PIN column is set, new people from the sheet start on the shared default PIN ('+DEFAULT_EMPLOYEE_PIN+') and are prompted to set their own the first time they log in.</div>'+
         '<div class="formbtns"><button class="save" data-action="empsource-save">Save &amp; Sync</button>'+
         '<button class="cancel" data-action="empsource-setup-cancel">Cancel</button></div></div>';
     }
     if(!es){
       return '<div class="inlineform" style="align-items:center;">'+
-        '<div style="flex:1;font-size:13px;color:#8a7f68;min-width:220px;">Keep your roster in sync with a Google Sheet instead of adding people one by one.</div>'+
+        '<div style="flex:1;font-size:13px;color:var(--muted);min-width:220px;">Keep your roster in sync with a Google Sheet instead of adding people one by one.</div>'+
         '<button class="addbtn" data-action="empsource-setup-open">Connect a Google Sheet</button></div>';
     }
     var statusText = STATE.empSyncStatus==='syncing' ? 'Syncing&hellip;' :
@@ -3394,7 +3454,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     return '<div class="inlineform" style="align-items:center;">'+
       '<div style="flex:1;min-width:220px;">'+
       '<div style="font-family:var(--display-text);font-weight:700;font-size:13px;color:var(--oxblood);">Synced from Google Sheet</div>'+
-      '<div style="font-size:12px;color:'+(STATE.empSyncStatus==='error'?'var(--rust)':'#8a7f68')+';margin-top:2px;">'+statusText+'</div></div>'+
+      '<div style="font-size:12px;color:'+(STATE.empSyncStatus==='error'?'var(--rust)':'var(--muted)')+';margin-top:2px;">'+statusText+'</div></div>'+
       '<button class="iconbtn" data-action="empsource-sync-now">Sync now</button>'+
       '<button class="iconbtn" data-action="empsource-setup-open">Edit</button>'+
       '<button class="iconbtn danger" data-action="empsource-disconnect">Disconnect</button></div>';
@@ -3470,7 +3530,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     }
     if(!js){
       return '<div class="inlineform" style="align-items:center;">'+
-        '<div style="flex:1;font-size:13px;color:#8a7f68;min-width:220px;">Keep your active job list in sync with a Google Sheet instead of adding jobs one by one.</div>'+
+        '<div style="flex:1;font-size:13px;color:var(--muted);min-width:220px;">Keep your active job list in sync with a Google Sheet instead of adding jobs one by one.</div>'+
         '<button class="addbtn" data-action="jobsource-setup-open">Connect a Google Sheet</button></div>';
     }
     var statusText = STATE.jobSyncStatus==='syncing' ? 'Syncing&hellip;' :
@@ -3479,7 +3539,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     return '<div class="inlineform" style="align-items:center;">'+
       '<div style="flex:1;min-width:220px;">'+
       '<div style="font-family:var(--display-text);font-weight:700;font-size:13px;color:var(--oxblood);">Synced from Google Sheet</div>'+
-      '<div style="font-size:12px;color:'+(STATE.jobSyncStatus==='error'?'var(--rust)':'#8a7f68')+';margin-top:2px;">'+statusText+'</div></div>'+
+      '<div style="font-size:12px;color:'+(STATE.jobSyncStatus==='error'?'var(--rust)':'var(--muted)')+';margin-top:2px;">'+statusText+'</div></div>'+
       '<button class="iconbtn" data-action="jobsource-sync-now">Sync now</button>'+
       '<button class="iconbtn" data-action="jobsource-setup-open">Edit</button>'+
       '<button class="iconbtn danger" data-action="jobsource-disconnect">Disconnect</button></div>';
@@ -3500,13 +3560,13 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
         '<div class="field"><label>&nbsp;</label><label style="flex-direction:row;display:flex;align-items:center;gap:6px;font-weight:500;text-transform:none;font-size:13px;color:var(--ink);min-width:auto;">'+
         '<input id="officeJobSourceHeaderCheckbox" type="checkbox" style="width:auto;" '+(js && js.hasHeader===false?'':'checked')+'> First row is a header</label></div>'+
         (STATE.officeJobSourceError?'<div class="formerr">'+esc(STATE.officeJobSourceError)+'</div>':'')+
-        '<div class="formerr" style="color:#8a7f68;font-weight:500;">Mark the quote/prospective column with Y for rows that are quotes rather than active jobs, so office time on them is tracked separately.</div>'+
+        '<div class="formerr" style="color:var(--muted);font-weight:500;">Mark the quote/prospective column with Y for rows that are quotes rather than active jobs, so office time on them is tracked separately.</div>'+
         '<div class="formbtns"><button class="save" data-action="officejobsource-save">Save &amp; Sync</button>'+
         '<button class="cancel" data-action="officejobsource-setup-cancel">Cancel</button></div></div>';
     }
     if(!js){
       return '<div class="inlineform" style="align-items:center;">'+
-        '<div style="flex:1;font-size:13px;color:#8a7f68;min-width:220px;">Keep the office job/quote list in sync with a separate Google Sheet.</div>'+
+        '<div style="flex:1;font-size:13px;color:var(--muted);min-width:220px;">Keep the office job/quote list in sync with a separate Google Sheet.</div>'+
         '<button class="addbtn" data-action="officejobsource-setup-open">Connect a Google Sheet</button></div>';
     }
     var statusText = STATE.officeJobSyncStatus==='syncing' ? 'Syncing&hellip;' :
@@ -3515,7 +3575,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     return '<div class="inlineform" style="align-items:center;">'+
       '<div style="flex:1;min-width:220px;">'+
       '<div style="font-family:var(--display-text);font-weight:700;font-size:13px;color:var(--oxblood);">Synced from Google Sheet</div>'+
-      '<div style="font-size:12px;color:'+(STATE.officeJobSyncStatus==='error'?'var(--rust)':'#8a7f68')+';margin-top:2px;">'+statusText+'</div></div>'+
+      '<div style="font-size:12px;color:'+(STATE.officeJobSyncStatus==='error'?'var(--rust)':'var(--muted)')+';margin-top:2px;">'+statusText+'</div></div>'+
       '<button class="iconbtn" data-action="officejobsource-sync-now">Sync now</button>'+
       '<button class="iconbtn" data-action="officejobsource-setup-open">Edit</button>'+
       '<button class="iconbtn danger" data-action="officejobsource-disconnect">Disconnect</button></div>';
@@ -3550,7 +3610,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
       var audience = job.audience||'shop';
       var closedInOdin = isClosedInOdin(job);
       return '<tr class="'+(job.active?'':'inactive')+'"><td>'+esc(job.name)+
-        (job.description?'<div style="font-size:12px;color:#8a7f68;margin-top:2px;">'+esc(job.description)+'</div>':'')+
+        (job.description?'<div style="font-size:12px;color:var(--muted);margin-top:2px;">'+esc(job.description)+'</div>':'')+
         (job.isQuote?'<div style="font-size:12px;color:var(--gold-dim);margin-top:2px;font-weight:600;">Quote / prospective</div>':'')+
         (closedInOdin?'<div style="font-size:12px;color:var(--rust);margin-top:2px;font-weight:600;">Closed/Shipped in Odin — hidden from clock-in</div>':'')+'</td>'+
         '<td><span class="badge" style="background:'+(audience==='office'?'var(--olive-dim)':'#eee')+';color:'+(audience==='office'?'var(--olive)':'#666')+';">'+(audience==='office'?'Office':'Shop')+'</span></td>'+
@@ -3587,7 +3647,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     }
     if(!ts){
       return '<div class="inlineform" style="align-items:center;">'+
-        '<div style="flex:1;font-size:13px;color:#8a7f68;min-width:220px;">Keep your task checklist in sync with a Google Sheet instead of adding tasks one by one.</div>'+
+        '<div style="flex:1;font-size:13px;color:var(--muted);min-width:220px;">Keep your task checklist in sync with a Google Sheet instead of adding tasks one by one.</div>'+
         '<button class="addbtn" data-action="tasksource-setup-open">Connect a Google Sheet</button></div>';
     }
     var statusText = STATE.taskSyncStatus==='syncing' ? 'Syncing&hellip;' :
@@ -3596,7 +3656,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     return '<div class="inlineform" style="align-items:center;">'+
       '<div style="flex:1;min-width:220px;">'+
       '<div style="font-family:var(--display-text);font-weight:700;font-size:13px;color:var(--oxblood);">Synced from Google Sheet</div>'+
-      '<div style="font-size:12px;color:'+(STATE.taskSyncStatus==='error'?'var(--rust)':'#8a7f68')+';margin-top:2px;">'+statusText+'</div></div>'+
+      '<div style="font-size:12px;color:'+(STATE.taskSyncStatus==='error'?'var(--rust)':'var(--muted)')+';margin-top:2px;">'+statusText+'</div></div>'+
       '<button class="iconbtn" data-action="tasksource-sync-now">Sync now</button>'+
       '<button class="iconbtn" data-action="tasksource-setup-open">Edit</button>'+
       '<button class="iconbtn danger" data-action="tasksource-disconnect">Disconnect</button></div>';
@@ -3657,7 +3717,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     }
     if(!STATE.sheetWriteUrl){
       return '<div class="inlineform" style="align-items:center;">'+
-        '<div style="flex:1;font-size:13px;color:#8a7f68;min-width:220px;">Send this same data straight into a Google Sheet instead of (or in addition to) downloading a CSV.</div>'+
+        '<div style="flex:1;font-size:13px;color:var(--muted);min-width:220px;">Send this same data straight into a Google Sheet instead of (or in addition to) downloading a CSV.</div>'+
         '<button class="addbtn" style="background:var(--card);color:var(--oxblood);border:1px solid var(--line);" data-action="sheetwrite-setup-open">Connect a Google Sheet</button></div>';
     }
     var statusText = STATE.sheetWriteStatus==='sending' ? 'Sending&hellip;' :
@@ -3666,7 +3726,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     return '<div class="inlineform" style="align-items:center;">'+
       '<div style="flex:1;min-width:220px;">'+
       '<div style="font-family:var(--display-text);font-weight:700;font-size:13px;color:var(--oxblood);">Send to Google Sheet</div>'+
-      '<div style="font-size:12px;color:'+(STATE.sheetWriteStatus==='error'?'var(--rust)':'#8a7f68')+';margin-top:2px;">'+statusText+'</div></div>'+
+      '<div style="font-size:12px;color:'+(STATE.sheetWriteStatus==='error'?'var(--rust)':'var(--muted)')+';margin-top:2px;">'+statusText+'</div></div>'+
       '<button class="addbtn" data-action="sheetwrite-send">Send this range</button>'+
       '<button class="iconbtn" data-action="sheetwrite-setup-open">Edit</button>'+
       '<button class="iconbtn danger" data-action="sheetwrite-disconnect">Disconnect</button></div>';
@@ -3721,7 +3781,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     var sendBtn = STATE.sheetWriteUrl ?
       '<div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">'+
       '<button class="addbtn" style="background:var(--card);color:var(--oxblood);border:1px solid var(--line);" data-action="mileage-sheetwrite-send">Send mileage to Sheet</button>'+
-      '<div style="font-size:12px;color:'+(STATE.mileageSheetWriteStatus==='error'?'var(--rust)':'#8a7f68')+';">'+sendStatusText+'</div></div>' : '';
+      '<div style="font-size:12px;color:'+(STATE.mileageSheetWriteStatus==='error'?'var(--rust)':'var(--muted)')+';">'+sendStatusText+'</div></div>' : '';
 
     return '<div class="subhead" style="margin-top:24px;">Mileage requests &mdash; pending approval; sending to Sheet approves and clears them</div>'+
       '<div class="summary-cards">'+totalsHtml+'</div>'+
@@ -3746,7 +3806,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
         flaggedEntries.map(function(en){
           return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #f0c987;">'+
             '<div style="font-size:13px;"><b>'+esc(en.employeeName)+'</b> — '+fmtDateShort(en.clockIn)+', '+esc(en.jobName)+
-            '<div style="color:#8a7f68;margin-top:2px;">"'+esc(en.flagNote||'')+'"</div></div>'+
+            '<div style="color:var(--muted);margin-top:2px;">"'+esc(en.flagNote||'')+'"</div></div>'+
             '<div style="white-space:nowrap;"><button class="iconbtn" data-action="log-edit" data-id="'+en.id+'">Edit entry</button>'+
             '<button class="iconbtn" data-action="log-resolve-flag" data-id="'+en.id+'">Resolve</button></div></div>';
         }).join('')+
@@ -3767,7 +3827,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
           return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--olive);">'+
             '<div style="font-size:13px;"><b>'+esc(en.employeeName)+'</b> — '+fmtDateShort(en.clockIn)+', '+esc(en.jobName)+' — '+
             fmtTime(en.clockIn)+'\u2013'+(en.clockOut?fmtTime(en.clockOut):'active')+
-            '<div style="color:#8a7f68;margin-top:2px;">'+msToHoursStr(p.pendingMs)+'h outside the window</div></div>'+
+            '<div style="color:var(--muted);margin-top:2px;">'+msToHoursStr(p.pendingMs)+'h outside the window</div></div>'+
             '<div style="white-space:nowrap;"><button class="iconbtn" data-action="log-edit" data-id="'+en.id+'">Edit entry</button>'+
             '<button class="iconbtn" data-action="log-approve-afterhours" data-id="'+en.id+'">Approve</button>'+
             '<button class="iconbtn" data-action="log-ignore-afterhours" data-id="'+en.id+'">Ignore</button></div></div>';
@@ -3786,7 +3846,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
         printRequests.map(function(r){
           return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--steel);">'+
             '<div style="font-size:13px;"><b>'+esc(r.employeeName)+'</b> — '+esc(r.from)+' to '+esc(r.to)+
-            '<div style="color:#8a7f68;margin-top:2px;">Requested '+fmtTime(r.requestedAt)+' on '+fmtDateShort(r.requestedAt)+'</div></div>'+
+            '<div style="color:var(--muted);margin-top:2px;">Requested '+fmtTime(r.requestedAt)+' on '+fmtDateShort(r.requestedAt)+'</div></div>'+
             '<button class="iconbtn" data-action="printreq-print" data-id="'+esc(r.id)+'">Print</button>'+
             '<button class="iconbtn" data-action="printreq-resolve" data-id="'+esc(r.id)+'">Mark printed</button></div>';
         }).join('')+
@@ -3880,12 +3940,12 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
     } else if(en.afterHoursApproved){
       pendingStr = '<div style="font-size:11px;color:var(--olive);font-weight:600;margin-top:2px;">&#10003; after-hours approved</div>';
     } else if(en.afterHoursIgnored){
-      pendingStr = '<div style="font-size:11px;color:#8a7f68;font-weight:600;margin-top:2px;">&#10005; outside-window time ignored, not paid</div>';
+      pendingStr = '<div style="font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;">&#10005; outside-window time ignored, not paid</div>';
     } else if(p.autoIgnored){
-      pendingStr = '<div style="font-size:11px;color:#8a7f68;font-weight:600;margin-top:2px;">&#10005; outside-window time auto-ignored (≤30m), not paid</div>';
+      pendingStr = '<div style="font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;">&#10005; outside-window time auto-ignored (≤30m), not paid</div>';
     }
     var taskStr = (en.completedTasks && en.completedTasks.length) ? esc(en.completedTasks.join(', ')) : '<span style="color:#c4bba5;">—</span>';
-    var enteredByStr = en.enteredBy ? '<div style="font-size:11px;color:#8a7f68;margin-top:2px;">via '+esc(en.enteredBy)+'</div>' : '';
+    var enteredByStr = en.enteredBy ? '<div style="font-size:11px;color:var(--muted);margin-top:2px;">via '+esc(en.enteredBy)+'</div>' : '';
     var flagStr = en.flagged ? '<div style="font-size:11px;color:var(--rust);font-weight:600;margin-top:2px;">&#9873; '+esc(en.flagNote||'Flagged')+'</div>' : '';
     return '<tr'+(en.flagged?' style="background:#fff8ec;"':'')+'><td>'+fmtDateShort(en.clockIn)+'</td><td>'+esc(en.employeeName)+enteredByStr+'</td><td>'+esc(en.jobName)+'</td>'+
       '<td>'+fmtTime(en.clockIn)+'</td><td>'+(en.clockOut?fmtTime(en.clockOut):'— active')+'</td><td>'+hrsStr+pendingStr+'</td>'+
@@ -3962,7 +4022,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
       var selected = STATE.logJobEmpFilter===e.name;
       return '<div class="summary-card clickable'+(selected?' selected':'')+'" data-action="log-job-emp-filter" data-id="'+esc(e.name)+'">'+
         '<div class="n">'+msToHoursStr(e.rangeMs)+'h</div><div class="l">'+esc(e.name)+'</div>'+
-        '<div style="font-size:11px;color:#8a7f68;margin-top:2px;">'+msToHoursStr(e.toDateMs)+'h to date</div></div>';
+        '<div style="font-size:11px;color:var(--muted);margin-top:2px;">'+msToHoursStr(e.toDateMs)+'h to date</div></div>';
     }).join('') || '<div class="empty-state" style="padding:14px;">No one has logged time on this job yet.</div>';
 
     var displayJobRows = STATE.logJobEmpFilter ? rangeJobEntries.filter(function(en){ return en.employeeName===STATE.logJobEmpFilter; }) : rangeJobEntries;
@@ -4471,6 +4531,7 @@ var timeOffBtn = '<button class="bigbtn secondary" data-action="open-timeoff-req
       case 'admin-rem-open': STATE.remAddOpen=true; STATE.remAddError=null; render(); break;
       case 'admin-rem-cancel': STATE.remAddOpen=false; STATE.remAddError=null; render(); break;
       case 'admin-rem-save': saveAdminReminder(); break;
+      case 'toggle-theme': toggleTheme(); break;
       case 'logtime-mode': STATE.adminLogTimeMode=id; STATE.adminLogTimeError=null; render(); break;
       case 'admin-logtime-clock-save': onAdminLogTimeClockSave(); break;
       case 'admin-logtime-simple-save': onAdminLogTimeSimpleSave(); break;
@@ -4782,6 +4843,7 @@ fsDoc(K.timeOff).onSnapshot(function(snap){
       return loadAll();
     }).then(function(){
       STATE.officeAdmin = isOfficeAdmin();
+      if(STATE.officeAdmin) loadThemePref();
       if(STATE.officeAdmin && STATE.adminPin){
         STATE.view = 'admin';
         // ?tab=calendar - used by Aengus's calendar tile to land an admin
