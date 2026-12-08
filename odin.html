@@ -827,15 +827,50 @@
       state.receipts = Array.isArray(v) ? v : [];
       render();
     }, function(e){ console.error('iris receipts read failed', e); });
-    /* Kairos's own time-entry doc, read-only - same cross-app pattern as the
-       Iris receipts listener just above. Used only to total hours per job
-       on a project's own page; Odin never writes to this doc. */
-    db.collection('kairos_state').doc('lanko_entries').onSnapshot(function(snap){
-      var v = snap.exists ? snap.data().value : null;
-      state.kairosEntries = Array.isArray(v) ? v : [];
+    /* Kairos's own time-entry store, read-only - same cross-app pattern as the
+       Iris receipts listener just above. Used only to total hours per job on
+       a project's own page; Odin never writes to this doc.
+       Kairos split its single lanko_entries document into one doc per month
+       (kairos_state/lanko_entries_index lists the months; kairos_state/
+       lanko_entries_YYYY-MM holds that month's punches) once the old doc
+       started approaching Firestore's 1 MiB cap - see kairos.html's
+       createEntryStore for the authoritative version of this join. The old
+       lanko_entries document is frozen as of that migration and never
+       written again, so reading it alone silently misses every entry logged
+       since - this follows the same month-index pattern Kairos itself reads
+       from instead of the abandoned single doc. */
+    var kairosMonths = {}, kairosMonthUnsubs = {}, kairosLegacyFallback = false;
+    function joinKairosMonths(){
+      var all = [];
+      Object.keys(kairosMonths).sort().forEach(function(m){ all = all.concat(kairosMonths[m] || []); });
+      state.kairosEntries = all;
       state.kairosLoaded = true;
       render();
-    }, function(e){ console.error('kairos entries read failed', e); state.kairosLoaded = true; render(); });
+    }
+    db.collection('kairos_state').doc('lanko_entries_index').onSnapshot(function(ixSnap){
+      var ix = ixSnap.exists ? ixSnap.data().value : null;
+      var monthList = (ix && Array.isArray(ix.months)) ? ix.months : null;
+      if(!monthList){
+        // No index yet (pre-migration environment) - fall back to the single legacy doc.
+        if(kairosLegacyFallback) return;
+        kairosLegacyFallback = true;
+        db.collection('kairos_state').doc('lanko_entries').onSnapshot(function(snap){
+          var v = snap.exists ? snap.data().value : null;
+          state.kairosEntries = Array.isArray(v) ? v : [];
+          state.kairosLoaded = true;
+          render();
+        }, function(e){ console.error('kairos entries read failed', e); state.kairosLoaded = true; render(); });
+        return;
+      }
+      monthList.forEach(function(m){
+        if(kairosMonthUnsubs[m]) return;
+        kairosMonthUnsubs[m] = db.collection('kairos_state').doc('lanko_entries_'+m).onSnapshot(function(s){
+          var v = s.exists ? s.data().value : null;
+          kairosMonths[m] = Array.isArray(v) ? v : [];
+          joinKairosMonths();
+        }, function(e){ console.error('kairos entries month read failed', m, e); joinKairosMonths(); });
+      });
+    }, function(e){ console.error('kairos entries index read failed', e); state.kairosLoaded = true; render(); });
   }
 
   /* ---------------- receipts join ---------------- */
