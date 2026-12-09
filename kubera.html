@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lanko Kubera Quote Builder 26.24</title>
+<title>Lanko Kubera Quote Builder 26.25</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;800&family=Big+Shoulders+Text:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Jura:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -105,10 +105,12 @@
     color:var(--shop-gold-light); background:rgba(0,0,0,0.25);
     font-family:var(--display-text); font-weight:700; font-size:12px;
     text-transform:uppercase; letter-spacing:0.4px; text-decoration:none;
-    white-space:nowrap; line-height:1;
+    white-space:nowrap; line-height:1.25; text-align:center;
+    flex-direction:column; justify-content:center; gap:1px; padding:4px 10px;
   }
+  .aengus-link .al-sub{ font-size:9px; font-weight:600; letter-spacing:0.3px; opacity:0.72; }
   .aengus-link:hover{ background:rgba(0,0,0,0.4); color:var(--shop-gold-light); }
-  @media (max-width:700px){ .aengus-link .txt{ display:none; } .aengus-link{ padding:6px 8px; } }
+  @media (max-width:700px){ .aengus-link .al-sub{ display:none; } .aengus-link{ padding:6px 8px; } }
   .topbar-right{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .synclamp{ font-family:var(--mono); font-size:11.5px; color:var(--shop-gold-light); display:flex; align-items:center; gap:7px; }
   .synclamp .bulb{ width:8px; height:8px; border-radius:50%; background:var(--shop-gold-deep); }
@@ -177,6 +179,13 @@
   .badge.won{ background:var(--olive-dim); color:var(--olive); }
   .badge.lost{ background:var(--rust-dim); color:var(--rust); }
   .badge.rev{ background:var(--gold-light); color:var(--oxblood-deep); }
+  .badge.tm{ background:var(--steel-dim); color:var(--steel); }
+  .card.internal{ border-style:dashed; }
+  .fu-list{ margin:0 0 10px; }
+  .fu-row{ padding:7px 0; border-top:1px solid var(--line); font-size:13.5px; }
+  .fu-row:first-child{ border-top:0; }
+  .fu-meta{ font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .fu-last{ font-size:11.5px; color:var(--muted); margin-top:3px; max-width:360px; white-space:normal; }
   .badge.active{ background:var(--olive-dim); color:var(--olive); }
   .badge.inactive{ background:var(--inactive-bg); color:var(--inactive-text); }
   .badge.live{ background:var(--gold-light); color:var(--oxblood-deep); }
@@ -633,14 +642,14 @@
       <div class="wordmark">
         <img class="logo-img" src="data:image/png;base64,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" alt="Lanko">
         <span class="divider"></span>
-        <small data-app-version>Kubera 26.24</small>
+        <small data-app-version>Kubera 26.25</small>
       </div>
       <div class="topbar-right">
         <div class="synclamp" id="synclamp"><span class="bulb"></span><span id="synctext">Connecting</span></div>
         <button class="theme-toggle" id="themeToggleBtn" type="button" title="Toggle dark mode">&#127769; Dark</button>
-        <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos</a>
-        <a class="aengus-link" href="odin.html" title="Open Odin">Odin</a>
-        <a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">&#8962;<span class="txt"> Aengus</span></a>
+        <a class="aengus-link" href="kairos.html" title="Open Kairos admin">Kairos<span class="al-sub">Timeclock</span></a>
+        <a class="aengus-link" href="odin.html" title="Open Odin">Odin<span class="al-sub">Projects</span></a>
+        <a class="aengus-link" href="index.html" title="Back to Aengus Dashboard">Aengus<span class="al-sub">Overview</span></a>
       </div>
     </header>
     <nav class="tabs" id="tabs"></nav>
@@ -713,6 +722,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<!-- Drive attachments: internal drawings on quotes (same shared Drive folder and OAuth client as Odin) -->
+<script src="https://apis.google.com/js/api.js"></script>
+<script src="https://accounts.google.com/gsi/client"></script>
 <script>
   var FIREBASE_CONFIG = {
     apiKey: "AIzaSyAJ4bTrYJKD0cEXu2JkiQbtsrCbiMYu8zg",
@@ -736,7 +748,7 @@
   }
   /* The one place this app's version lives. The <title>, the header chip and any
      [data-app-version] element are rewritten from it on load. */
-  var APP_VERSION = '26.24';
+  var APP_VERSION = '26.25';
   document.addEventListener('DOMContentLoaded', function(){
     document.title = document.title.replace(/\d+\.\d+\s*$/, APP_VERSION);
     Array.prototype.forEach.call(document.querySelectorAll('[data-app-version]'), function(el){
@@ -1108,6 +1120,7 @@
       buys: (q.estimate && q.estimate.buys ? q.estimate.buys : []).map(function(b){
         return { desc:b.desc||'', category:b.category||'', qty:num(b.qty)||1 }; }),
       budget:{}, procurement:[],
+      tm: !!q.tm,
       awardedAt: Date.now(),
       awardedBy: (firebase.auth().currentUser && firebase.auth().currentUser.email) || ''
     };
@@ -1773,7 +1786,11 @@
           '<td class="num">'+esc(fmtDate(q.date))+'</td>' +
           '<td class="right">'+money(quoteTotal(q), q.currency)+'</td>' +
           '<td><span class="badge '+esc(q.status)+'">'+esc(q.status)+'</span>' +
-            (quoteExpired(q) ? ' <span class="badge lost">Expired</span>' : '') + '</td>' +
+            (quoteExpired(q) ? ' <span class="badge lost">Expired</span>' : '') +
+            (q.tm ? ' <span class="badge tm">T&amp;M</span>' : '') +
+            (function(){ var fu = lastFollowUp(q); return (fu && (quoteExpired(q) || q.status==='sent')) ?
+              '<div class="fu-last" title="'+esc(fu.text)+'">&#128222; '+esc(fu.text.length>70 ? fu.text.slice(0,70)+'\u2026' : fu.text)+
+              ' <span class="mono">('+esc(new Date(fu.at).toLocaleDateString('en-CA',{month:'short',day:'numeric'}))+')</span></div>' : ''; })() + '</td>' +
           '<td class="acts">' +
             (quoteExpired(q) ? '<button class="iconbtn" data-lost="'+q.id+'">Mark lost</button>' : '') +
             '<button class="iconbtn" data-pdf="'+q.id+'">PDF</button>' +
@@ -1845,6 +1862,7 @@
         copy.date = today();
         copy.status = 'draft';
         copy.createdAt = Date.now();
+        copy.followUps = [];
         copy.items = (copy.items||[]).map(function(it){ it.id = uid('i'); return it; });
         view.dirty = copy;
         go('quotes','edit', copy.id);
@@ -1864,6 +1882,7 @@
         var q = blankQuote();
         q.customerId = src.customerId || '';
         q.title = src.title || '';
+        q.tm = !!src.tm;
         if((src.items||[]).length){
           q.items = src.items.map(function(it){
             return { id:uid('i'), qty:num(it.qty)||1, unit:it.unit||'EA', partNo:it.partNo||'',
@@ -1874,6 +1893,218 @@
         go('quotes','edit', q.id);
         toast('New quote started from ' + quoteLabel(src));
       });
+  }
+
+  /* ---------------- Internal drawings (Drive) ----------------
+     Same shared Drive folder, OAuth client and <JobNumber>/<Type> layout as
+     Odin's project attachments, so drawings attached to a quote land in the
+     job's Drawings folder Odin uses once the job is won. Internal only - never
+     printed on the quote or pack list. Only a name + Drive id + link is kept
+     on the quote; the file itself lives in Drive. */
+  var DRIVE_ROOT_FOLDER_ID = '0AGYiHJMouptwUk9PVA';
+  var DRIVE_API_KEY = 'AIzaSyC7hzzxf3XJWsXg5VMNpqMCghF8wLADb6o';
+  var DRIVE_CLIENT_ID = '40770664322-53ia50aqfa9pn6o2778u547s21d47dhs.apps.googleusercontent.com';
+  var DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive';
+  var driveTokenClient = null, driveAccessToken = null, drivePickerLoaded = false;
+  function loadDrivePicker(cb){
+    if(!window.gapi){ setTimeout(function(){ loadDrivePicker(cb); }, 300); return; }
+    if(drivePickerLoaded){ cb(); return; }
+    gapi.load('client:picker', function(){ drivePickerLoaded = true; cb(); });
+  }
+  function ensureDriveAuth(cb){
+    if(!window.google || !google.accounts){ toast('Google sign-in is still loading - try again in a moment.', true); return; }
+    if(!driveTokenClient){
+      driveTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: DRIVE_CLIENT_ID, scope: DRIVE_SCOPE,
+        callback: function(resp){
+          if(resp.error){ toast('Drive sign-in was cancelled or failed.', true); return; }
+          driveAccessToken = resp.access_token;
+          gapi.client.setToken({ access_token: driveAccessToken });
+          cb();
+        }
+      });
+    }
+    if(driveAccessToken){ gapi.client.setToken({ access_token: driveAccessToken }); cb(); return; }
+    driveTokenClient.requestAccessToken({ prompt: '' });
+  }
+  function driveFindOrCreateFolder(parentId, name, cb){
+    var safe = name.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    gapi.client.request({ path:'https://www.googleapis.com/drive/v3/files', params:{
+      q:"'"+parentId+"' in parents and name='"+safe+"' and mimeType='application/vnd.google-apps.folder' and trashed=false",
+      fields:'files(id,name)', supportsAllDrives:true, includeItemsFromAllDrives:true
+    }}).then(function(resp){
+      var found = (resp.result.files||[])[0];
+      if(found){ cb(found.id); return; }
+      gapi.client.request({
+        path:'https://www.googleapis.com/drive/v3/files', method:'POST', params:{supportsAllDrives:true},
+        body:{ name:name, mimeType:'application/vnd.google-apps.folder', parents:[parentId] }
+      }).then(function(created){ cb(created.result.id); });
+    });
+  }
+  function openDrivePicker(jobNumber, type, onPicked){
+    loadDrivePicker(function(){
+      ensureDriveAuth(function(){
+        driveFindOrCreateFolder(DRIVE_ROOT_FOLDER_ID, jobNumber || '0-General', function(jobId){
+          driveFindOrCreateFolder(jobId, type, function(folderId){
+            var uploadView = new google.picker.DocsUploadView().setParent(folderId);
+            var browseView = new google.picker.DocsView(google.picker.ViewId.DOCS)
+              .setParent(folderId).setIncludeFolders(false).setSelectFolderEnabled(false);
+            new google.picker.PickerBuilder()
+              .addView(uploadView).addView(browseView)
+              .setOAuthToken(driveAccessToken).setDeveloperKey(DRIVE_API_KEY)
+              .setCallback(function(data){
+                if(data.action === google.picker.Action.PICKED){
+                  onPicked((data.docs||[]).map(function(doc){
+                    return { name:doc.name, url:doc.url, id:doc.id, mimeType:doc.mimeType, sizeBytes:doc.sizeBytes };
+                  }));
+                }
+              }).build().setVisible(true);
+          });
+        });
+      });
+    });
+  }
+  function formatFileSize(bytes){
+    var n = num(bytes);
+    if(!n) return '';
+    var units = ['B','KB','MB','GB'], i = 0;
+    while(n >= 1024 && i < units.length-1){ n /= 1024; i++; }
+    return (i===0 ? n : n.toFixed(1)) + ' ' + units[i];
+  }
+  function whoAmI(){
+    var u = firebase.auth().currentUser;
+    return (u && u.email) ? String(u.email).split('@')[0] : '';
+  }
+  /* Drawings and follow-up notes save straight onto the stored quote the
+     moment they're added - they're a log, not part of the quote's content -
+     so attaching a drawing or logging a phone call never also commits
+     whatever half-finished edits are sitting in the form. The open editor
+     copy and its unsaved-changes baseline both pick up the new list too, so
+     Back doesn't prompt over something that's already saved. */
+  function patchStoredQuote(q, field, value){
+    var stored = quoteById(q.id);
+    if(!stored){ toast('Save the quote first.', true); return Promise.resolve(false); }
+    var copy = JSON.parse(JSON.stringify(stored));
+    copy[field] = value;
+    return saveQuotes(upsert(state.quotes, copy)).then(function(ok){
+      if(!ok){ toast('Could not save - check the connection and try again.', true); return false; }
+      q[field] = JSON.parse(JSON.stringify(value));
+      try{
+        var base = JSON.parse(view.dirtyBaseline || 'null');
+        if(base && base.id === q.id){ base[field] = JSON.parse(JSON.stringify(value)); view.dirtyBaseline = JSON.stringify(base); }
+      }catch(e){}
+      return true;
+    });
+  }
+  function lastFollowUp(q){
+    var list = (q && q.followUps) || [];
+    return list.length ? list[list.length-1] : null;
+  }
+  function fmtStamp(ms){
+    if(!ms) return '';
+    var d = new Date(ms);
+    return d.toLocaleDateString('en-CA', {month:'short', day:'numeric', year:'numeric'}) + ' ' +
+      d.toLocaleTimeString('en-CA', {hour:'numeric', minute:'2-digit'});
+  }
+  function quoteInternalCardsHTML(q, isNew){
+    var files = q.files || [], fus = q.followUps || [];
+    var exp = quoteExpired(q);
+    var h = '<div class="card internal"><h2>Drawings (internal)</h2>' +
+      '<div class="hint" style="margin-bottom:10px">For the shop only - never printed on the quote or sent to the customer. ' +
+      'Filed in the shared Drive folder under ' + esc((q.jobRef || baseNum(q.num) || 'the job number')) + ' / Drawings.</div>';
+    if(isNew){
+      h += '<div class="hint">Save the quote first, then attach drawings.</div>';
+    } else {
+      if(!files.length) h += '<div class="hint" style="margin-bottom:10px">Nothing attached yet.</div>';
+      else {
+        h += '<table class="items"><tbody>';
+        files.forEach(function(f, i){
+          var size = formatFileSize(f.sizeBytes);
+          h += '<tr><td><a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name)+'</a>' +
+            (size ? ' <span class="hint mono">('+esc(size)+')</span>' : '') + '</td>' +
+            '<td class="hint">'+esc(f.addedBy||'')+(f.addedAt?' &middot; '+esc(new Date(f.addedAt).toLocaleDateString('en-CA')):'')+'</td>' +
+            '<td class="c-del"><button class="iconbtn danger" data-qfdel="'+i+'" title="Remove from this quote (the file stays in Drive)">x</button></td></tr>';
+        });
+        h += '</tbody></table>';
+      }
+      h += '<div class="formrow" style="justify-content:flex-start;margin-top:10px"><button class="btn sm ghost" id="qAttach">+ Attach drawing</button></div>';
+    }
+    h += '</div>';
+
+    h += '<div class="card internal"' + (exp ? ' style="border-color:var(--rust)"' : '') + '><h2>Follow-up notes (internal)</h2>' +
+      '<div class="hint" style="margin-bottom:10px">' + (exp ? '<b>This quote is past its valid-for date.</b> ' : '') +
+      'Log calls and follow-ups, e.g. "Left voicemail for Todd" or "Talked to Joe, still considering - follow up in a month". Never printed.</div>';
+    if(isNew){
+      h += '<div class="hint">Save the quote first, then add notes.</div>';
+    } else {
+      if(fus.length){
+        h += '<div class="fu-list">';
+        fus.slice().reverse().forEach(function(n){
+          var idx = fus.indexOf(n);
+          h += '<div class="fu-row" style="display:flex;gap:10px;justify-content:space-between;align-items:flex-start">' +
+            '<div><div style="white-space:pre-wrap">'+esc(n.text)+'</div>' +
+            '<div class="fu-meta">'+esc(fmtStamp(n.at))+(n.by?' &middot; '+esc(n.by):'')+'</div></div>' +
+            '<button class="iconbtn danger" data-fudel="'+idx+'" title="Delete note">x</button></div>';
+        });
+        h += '</div>';
+      }
+      h += '<div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap">' +
+        '<textarea id="qFuText" rows="2" style="flex:1;min-width:240px" placeholder="What happened, and what is next"></textarea>' +
+        '<button class="btn sm dark" id="qFuAdd">Add note</button></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function wireQuoteInternalCards(q){
+    var at = document.getElementById('qAttach');
+    if(at) at.onclick = function(){
+      openDrivePicker(String(q.jobRef || baseNum(q.num) || '').trim(), 'Drawings', function(picked){
+        if(!picked.length) return;
+        var stored = quoteById(q.id) || q;
+        var list = (stored.files || []).concat(picked.map(function(f){
+          return { name:f.name, url:f.url, driveId:f.id, mimeType:f.mimeType, sizeBytes:f.sizeBytes||0,
+                   addedBy: whoAmI(), addedAt: Date.now() };
+        }));
+        patchStoredQuote(q, 'files', list).then(function(ok){
+          if(ok){ toast(picked.length===1 ? 'Drawing attached' : picked.length+' drawings attached'); renderQuoteEditor(); }
+        });
+      });
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-qfdel]'), function(b){
+      b.onclick = function(){
+        var i = parseInt(b.getAttribute('data-qfdel'),10);
+        var stored = quoteById(q.id) || q;
+        var f = (stored.files||[])[i];
+        if(!f) return;
+        confirmModal('Remove this drawing?', f.name + ' is removed from this quote. The file itself stays in Drive.', 'Remove', function(){
+          var list = (stored.files||[]).slice(); list.splice(i,1);
+          patchStoredQuote(q, 'files', list).then(function(ok){ if(ok) renderQuoteEditor(); });
+        }, true);
+      };
+    });
+    var add = document.getElementById('qFuAdd');
+    if(add) add.onclick = function(){
+      var ta = document.getElementById('qFuText');
+      var text = ta ? ta.value.trim() : '';
+      if(!text){ toast('Type the note first.', true); return; }
+      var stored = quoteById(q.id) || q;
+      var list = (stored.followUps || []).concat([{ id:uid('fu'), text:text, at:Date.now(), by:whoAmI() }]);
+      add.disabled = true;
+      patchStoredQuote(q, 'followUps', list).then(function(ok){
+        add.disabled = false;
+        if(ok){ toast('Note added'); renderQuoteEditor(); }
+      });
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fudel]'), function(b){
+      b.onclick = function(){
+        var i = parseInt(b.getAttribute('data-fudel'),10);
+        confirmModal('Delete this note?', 'This removes it for everyone.', 'Delete', function(){
+          var stored = quoteById(q.id) || q;
+          var list = (stored.followUps||[]).slice(); list.splice(i,1);
+          patchStoredQuote(q, 'followUps', list).then(function(ok){ if(ok) renderQuoteEditor(); });
+        }, true);
+      };
+    });
   }
 
   /* ==========================================================================
@@ -1930,6 +2161,10 @@
           ['draft','sent','won','lost'].map(function(s){
             return '<option value="'+s+'"'+(q.status===s?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>';
           }).join('') + '</select>') +
+        '<div class="field"><label>Billing</label>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-weight:600;text-transform:none;letter-spacing:0;padding:8px 0;cursor:pointer">' +
+          '<input type="checkbox" data-f="tm" style="width:auto"'+(q.tm?' checked':'')+'> T&amp;M job (time &amp; materials)</label>' +
+          '<span class="hint">Carries into Odin when the quote is won.</span></div>' +
       '</div></div>' +
 
       '<div class="card"><h2>What it is</h2><div class="grid">' +
@@ -1939,6 +2174,8 @@
               'Prints centred under the line items. Share the Drive file as \'Anyone with the link\'.') +
         field('Image caption', '<input data-f="imageCaption" value="'+esc(q.imageCaption||'')+'" placeholder="e.g. Bucket-mounted Rammer Jammer">') +
       '</div></div>' +
+
+      quoteInternalCardsHTML(q, isNew) +
 
       (q.estimate ? (function(){
         var T = estimateTotals(q.estimate);
@@ -1986,6 +2223,7 @@
     document.getElementById('stage').innerHTML = h;
     renderItems();
     renderTotals();
+    wireQuoteInternalCards(q);
     bindFields(q, function(f){
       if(f==='customerId'){
         /* a customer with its own payment terms overrides the shop default */
@@ -2175,6 +2413,20 @@
       return ref.set({ value:list, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
     }).catch(function(e){ console.error('push PO ref to Odin failed', e); });
   }
+  /* Odin owns a project after handoff, so a T&M flip made in Kubera is only
+     pushed when Kubera's own value changed on this save - a plain re-save
+     never overwrites a change someone made on the Odin side. */
+  function pushTmToOdin(q){
+    var ref = firebaseDb.collection('odin_state').doc('projects');
+    ref.get().then(function(snap){
+      var list = (snap.exists && Array.isArray(snap.data().value)) ? snap.data().value : [];
+      var idx = -1;
+      for(var i=0;i<list.length;i++){ if(list[i].quoteId === q.id){ idx = i; break; } }
+      if(idx<0 || !!list[idx].tm === !!q.tm) return;
+      list[idx].tm = !!q.tm;
+      return ref.set({ value:list, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }).catch(function(e){ console.error('push T&M to Odin failed', e); });
+  }
   function saveQuoteForm(thenDoc){
       if(!q.customerId){ view.err = 'Pick a customer before saving - the letterhead block needs somewhere to go.'; return renderQuoteEditor(); }
       var hasLine = q.items.some(function(it){ return String(it.desc).trim() || num(it.unitPrice) || String(it.partNo).trim(); });
@@ -2189,6 +2441,8 @@
         ' - pick a different job number or leave it blank to take the quote number.';
         return renderQuoteEditor(); }
 
+      var prevStored = quoteById(q.id);
+      var tmChanged = !!(prevStored && prevStored.awarded && !!prevStored.tm !== !!q.tm);
       var chain = Promise.resolve();
       if(!q.num){
         var n = nextQuoteNumber();
@@ -2218,6 +2472,7 @@
         if(!result) return;
         pushQuoteToJobReview(q);
         pushPoRefToOdin(q);
+        if(tmChanged) pushTmToOdin(q);
         toast(q.awarded ? 'Saved ' + quoteLabel(q) + ' - awarded to Odin' : 'Saved ' + quoteLabel(q));
         view.err = '';
         view.dirtyBaseline = JSON.stringify(q);
