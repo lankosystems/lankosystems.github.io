@@ -1190,6 +1190,25 @@
       body: JSON.stringify(body)
     }).catch(function(){ /* best-effort - nothing actionable client-side */ });
   }
+  /* ---- Drive folder bridge ----
+     Separate standalone script from the Job Review bridge above (and from
+     Odin's own job-sheet/MTR bridges) - deployed open ("Anyone") rather
+     than Workspace-restricted, since it has nothing sensitive to leak, so
+     it carries its own shared token instead of relying on the signed-in
+     session. Idempotent on the Apps Script side: finds-or-creates the job's
+     Drive folder (and its fixed subfolder set) by job-number match, safe to
+     call on every quote save. */
+  var DRIVE_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbxX7HN-T-5ScVRsE9z3ndp5PRpxG5vQyTQKkS6wTI687ZHRq-I4nL4C_hlRVmEaTGjHRw/exec';
+  var DRIVE_BRIDGE_TOKEN = 'lk-drv-7f3ac1e9b4d82f06c5a71ed4b3f805c2';
+  function ensureDriveJobFolder(jobNum, customerName){
+    if(typeof fetch === 'undefined' || !jobNum) return;
+    fetch(DRIVE_BRIDGE_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: DRIVE_BRIDGE_TOKEN, type: 'ensureJobFolder',
+        jobRef: jobNum, customerName: customerName || '' })
+    }).catch(function(){ /* best-effort - nothing actionable client-side */ });
+  }
   var QUOTE_STATUS_LABEL = { draft:'Draft', sent:'Sent', won:'Won', lost:'Lost' };
   function pushQuoteToJobReview(q){
     // Falls back to baseNum(q.num) rather than requiring q.jobRef to already
@@ -1197,6 +1216,7 @@
     // an estimate can be the very first thing saved on a brand new quote.
     var jobNum = q.jobRef || baseNum(q.num);
     if(!jobNum) return;
+    ensureDriveJobFolder(jobNum, custName(q.customerId));
     pushJobReview('jobReview_createJob', {
       jobNum: jobNum, desc: q.title || '', customer: custName(q.customerId),
       contact: q.contact || '', quoteValue: quotePreTaxTotal(q),

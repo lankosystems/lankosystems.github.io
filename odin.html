@@ -552,7 +552,7 @@
     name:'Lanko Systems Inc.', addr1:'4424 50th Ave.', city:'Calmar', prov:'AB',
     postal:'T0C 0V0', country:'', phone:'1-587-557-4728', email:'info@lankosystems.com',
     web:'www.lankosystems.com', gst:'777818063RT0001',
-    poTerms:'Net 30', mtrUrl:'', mtrToken:'', jobsUrl:'', jobsToken:''
+    poTerms:'Net 30', mtrUrl:'', mtrToken:'', jobsUrl:'', jobsToken:'', driveUrl:'', driveToken:''
   };
 
   /* ---------------- state ---------------- */
@@ -722,6 +722,27 @@
       desc: (p.title || p.customerName || p.quoteNum || '').trim(),
       hours: hours, due: p.dueDate || '', status: 'A' };
     return fetch(s.jobsUrl, { method:'POST', headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify(payload) })
+      .then(function(r){ return r.json(); })
+      .catch(function(e){ return { error: String(e) }; });
+  }
+  /* ---- Drive folder bridge ----
+     Fires on every project save that has a job number, same idempotent
+     idea as the job sheet push above: the bridge finds-or-creates the
+     job's Drive folder (and its fixed subfolder set), renaming a legacy
+     bare-number folder to <job> - <customer> the first time a customer
+     name is on file. Fire-and-forget - nothing here blocks the save, and
+     Odin's own driveFolderFor (used when someone attaches a file) finds
+     the same folder independently by job-number prefix, so this never
+     has to succeed synchronously for attachments to land in the right
+     place. */
+  function ensureDriveJobFolder(p){
+    var s = state.settings || SEED_SETTINGS;
+    if(!s.driveUrl || !s.driveToken) return Promise.resolve({ skipped:'bridge not configured' });
+    if(!p.jobRef) return Promise.resolve({ skipped:'no job number on the project' });
+    var payload = { token: s.driveToken, type:'ensureJobFolder',
+      jobRef: String(p.jobRef).trim(), customerName: (p.customerName||'').trim() };
+    return fetch(s.driveUrl, { method:'POST', headers:{'Content-Type':'text/plain'},
       body: JSON.stringify(payload) })
       .then(function(r){ return r.json(); })
       .catch(function(e){ return { error: String(e) }; });
@@ -1076,19 +1097,54 @@
       }).then(function(created){ cb(created.result.id); });
     });
   }
-  function driveFolderFor(jobNumber, type, cb){
-    driveFindOrCreateFolder(DRIVE_ROOT_FOLDER_ID, jobNumber || '0-General', function(jobId){
-      driveFindOrCreateFolder(jobId, type, cb);
+  /* Job folders are named "<jobRef> - <customer>" going forward (the
+     Drive folder bridge creates these at quote/award time), but a job
+     touched before that existed may still sit in a bare-number folder.
+     This matches either: exact name, or jobNumber followed by a space -
+     never a jobNumber that merely starts with another, longer one, since
+     anything else right after the prefix fails the match. Mirrors
+     findJobFolder_ in lanko-drive-bridge.gs so both sides always land on
+     the same folder instead of silently forking into two. */
+  function driveFindJobFolder(jobNumber, cb){
+    gapi.client.request({ path:'https://www.googleapis.com/drive/v3/files', params:{
+      q:"'"+DRIVE_ROOT_FOLDER_ID+"' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false",
+      fields:'files(id,name,createdTime)', supportsAllDrives:true, includeItemsFromAllDrives:true, pageSize:1000
+    }}).then(function(resp){
+      var all = resp.result.files||[];
+      var matches = all.filter(function(f){
+        if(f.name === jobNumber) return true;
+        if(f.name.indexOf(jobNumber) !== 0) return false;
+        return f.name.charAt(jobNumber.length) === ' ';
+      });
+      if(!matches.length){ cb(null); return; }
+      matches.sort(function(a,b){ return a.createdTime < b.createdTime ? -1 : 1; });
+      cb(matches[0].id);
+    });
+  }
+  function driveFolderFor(jobNumber, customerName, type, cb){
+    var job = jobNumber || '0-General';
+    if(job === '0-General'){
+      driveFindOrCreateFolder(DRIVE_ROOT_FOLDER_ID, job, function(jobId){
+        driveFindOrCreateFolder(jobId, type, cb);
+      });
+      return;
+    }
+    driveFindJobFolder(job, function(jobId){
+      if(jobId){ driveFindOrCreateFolder(jobId, type, cb); return; }
+      var name = customerName ? (job+' - '+customerName) : job;
+      driveFindOrCreateFolder(DRIVE_ROOT_FOLDER_ID, name, function(newJobId){
+        driveFindOrCreateFolder(newJobId, type, cb);
+      });
     });
   }
   /* Picker shows Upload (drops straight into the right job/type folder) and
      a browse view (pick something already in Drive, e.g. a quote emailed
      to you and saved earlier) side by side. */
-  function openDrivePicker(jobNumber, type, onPicked){
+  function openDrivePicker(jobNumber, customerName, type, onPicked){
     if(!driveConfigured()){ toast('Drive attachments are not set up yet - ask Ivan to finish the Drive connection.', true); return; }
     loadDrivePicker(function(){
       ensureDriveAuth(function(){
-        driveFolderFor(jobNumber, type, function(folderId){
+        driveFolderFor(jobNumber, customerName, type, function(folderId){
           var uploadView = new google.picker.DocsUploadView().setParent(folderId);
           var browseView = new google.picker.DocsView(google.picker.ViewId.DOCS)
             .setParent(folderId).setIncludeFolders(false).setSelectFolderEnabled(false);
@@ -1124,13 +1180,14 @@
     h += '<button class="btn sm ghost" data-fadd="1">+ Attach file</button>';
     return h;
   }
-  /* record/jobNumber/type/saveFn are closed over per-card so Project and PO
-     attachment cards can share this without knowing about each other. */
-  function wireAttachments(record, jobNumber, type, saveFn){
+  /* record/jobNumber/customerName/type/saveFn are closed over per-card so
+     Project and PO attachment cards can share this without knowing about
+     each other. */
+  function wireAttachments(record, jobNumber, customerName, type, saveFn){
     var addBtn = document.querySelector('[data-fadd]');
     if(addBtn) addBtn.onclick = function(){
       var t = (typeof type === 'function') ? type() : type;
-      openDrivePicker(jobNumber, t, function(file){
+      openDrivePicker(jobNumber, customerName, t, function(file){
         record.files = record.files || [];
         record.files.push({ name:file.name, url:file.url, driveId:file.id, mimeType:file.mimeType,
           sizeBytes:file.sizeBytes, addedBy: currentEmail()||'', addedAt: Date.now() });
@@ -1419,7 +1476,8 @@
     h += collapsibleCard('proj-files-'+p.id, 'Files', 
       '<div class="field" style="margin-bottom:10px"><label>Type for new attachments</label>' +
       '<select id="pjFileType"><option value="Drawings">Drawings</option>' +
-      '<option value="Photos">Photos</option><option value="Misc">Misc</option></select></div>' +
+      '<option value="Photos">Photos</option><option value="Invoices">Invoices</option>' +
+      '<option value="Misc">Misc</option></select></div>' +
       renderAttachments(p.files, (p.jobRef||p.quoteNum||'0-General')+'/&lt;type&gt;'));
 
     /* outbound confirmations from Iris */
@@ -1483,6 +1541,7 @@
             if(!ok) return;
             pushProjectStatusToJobReview(p);
             pushPoNoToKubera(p);
+            ensureDriveJobFolder(p);
             if(entering){
               pushJobToSheet(p).then(function(res){
                 if(res && res.ok) toast('Project saved. Job ' + p.jobRef + (res.created ? ' added to' : ' updated on') + ' the jobs sheet.');
@@ -1558,7 +1617,7 @@
     });
     /* Attaching/removing a file saves immediately (not tied to the big Save
        button) so nothing is lost if someone navigates away right after. */
-    wireAttachments(p, p.jobRef || p.quoteNum,
+    wireAttachments(p, p.jobRef || p.quoteNum, p.customerName,
       function(){ var el = document.getElementById('pjFileType'); return el ? el.value : 'Drawings'; },
       function(){
         saveProjects(upsert(state.projects, JSON.parse(JSON.stringify(p)))).then(function(ok){
@@ -2050,7 +2109,7 @@
     /* Attaching/removing a quote saves this PO immediately, same reasoning
        as the project Files card - don't lose it if they navigate away
        before hitting the big Save button. */
-    wireAttachments(po, (projectById(po.projectId)||{}).jobRef || po.num, 'Quotes', function(){
+    wireAttachments(po, (projectById(po.projectId)||{}).jobRef || po.num, (projectById(po.projectId)||{}).customerName, 'Quotes', function(){
       if(!po.num) po.num = nextPoNum(po);
       savePOs(upsert(state.pos, JSON.parse(JSON.stringify(po)))).then(function(ok){
         if(ok) toast('Files updated.');
@@ -2505,6 +2564,17 @@
       field('Web app URL', '<input class="mono" data-s="jobsUrl" value="'+esc(s.jobsUrl||'')+'" placeholder="https://script.google.com/macros/s/.../exec">') +
       field('Shared token', '<input class="mono" data-s="jobsToken" value="'+esc(s.jobsToken||'')+'">',
         'Same idea as the MTR bridge: a long random string of your choosing.') +
+      '</div></div>';
+    h += '<div class="card"><h2>Drive folder bridge</h2>' +
+      '<div class="hint" style="margin-bottom:10px">Every job gets one Drive folder, named ' +
+      '&lt;job number&gt; - &lt;customer&gt;, created automatically the first time a quote is saved ' +
+      'in Kubera or a project is saved here, with Quotes/Drawings/Photos/Invoices/Misc subfolders ' +
+      'inside it. File attachments on projects and POs are filed into that same folder. Deploy ' +
+      'lanko-drive-bridge.gs as a web app (execute as you, anyone with the link) and paste the URL here.</div>' +
+      '<div class="grid g2">' +
+      field('Web app URL', '<input class="mono" data-s="driveUrl" value="'+esc(s.driveUrl||'')+'" placeholder="https://script.google.com/macros/s/.../exec">') +
+      field('Shared token', '<input class="mono" data-s="driveToken" value="'+esc(s.driveToken||'')+'">',
+        'Same idea as the other bridges: a long random string of your choosing.') +
       '</div></div>';
     h += renderTeamCard();
     return h;
