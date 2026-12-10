@@ -1362,6 +1362,7 @@
     if(!p.items) p.items = [];
     if(!p.procurement) p.procurement = [];
     if(!p.budget) p.budget = {};
+    if(!p.internalNotes) p.internalNotes = [];
 
     var budTotal = OPS.reduce(function(a,op){ return a + num(p.budget[op]); }, 0);
     var delta = Math.round((budTotal - num(p.estimateHours))*10)/10;
@@ -1480,6 +1481,21 @@
       '<option value="Photos">Photos</option><option value="Invoices">Invoices</option>' +
       '<option value="Misc">Misc</option></select></div>' +
       renderAttachments(p.files, (p.jobRef||p.quoteNum||'0-General')+'/&lt;type&gt;'));
+
+    /* internal notes - shop-only, never shown to the customer or on any
+       printed document. Same shape and behaviour as the PO internal notes
+       (po.internalNotes): saves immediately on Add, newest first. */
+    var notesBody = '<div class="hint" style="margin-bottom:10px">Shop-only &mdash; never shown to the customer or on any printed document.</div>' +
+      '<div class="grid"><textarea id="pjNewNote" placeholder="Add a note..." rows="2"></textarea></div>' +
+      '<div style="margin-top:8px"><button class="btn sm ghost" id="pjAddNote">Add note</button></div>' +
+      (p.internalNotes.length ?
+        '<div style="margin-top:12px">' + p.internalNotes.slice().sort(function(a,b){ return (b.at||0)-(a.at||0); }).map(function(n){
+          return '<div style="font-size:12.5px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)">' +
+            '<b class="mono">'+esc(new Date(n.at).toLocaleString())+'</b> &middot; '+esc(n.byName||n.by||'') +
+            '<div style="margin-top:4px;white-space:pre-wrap">'+esc(n.text)+'</div></div>';
+        }).join('') + '</div>' :
+        '<div class="hint" style="margin-top:8px">No notes yet.</div>');
+    h += collapsibleCard('proj-notes-'+p.id, 'Internal notes', notesBody);
 
     /* outbound confirmations from Iris */
     var ships = shipConfirmations(p.id);
@@ -1626,6 +1642,21 @@
           render();
         });
       });
+    /* Internal note saves immediately (same reasoning as Files above -
+       don't lose a shop note if someone navigates away before Save). */
+    var addNoteBtn = document.getElementById('pjAddNote');
+    if(addNoteBtn) addNoteBtn.onclick = function(){
+      var ta = document.getElementById('pjNewNote');
+      var text = (ta.value||'').trim();
+      if(!text) return;
+      if(!p.internalNotes) p.internalNotes = [];
+      var who = currentEmail();
+      p.internalNotes.push({ id:uid('n'), text:text, by:who, byName:userRecord(who).name||who, at:Date.now() });
+      saveProjects(upsert(state.projects, JSON.parse(JSON.stringify(p)))).then(function(ok){
+        if(ok) toast('Note added.');
+        render();
+      });
+    };
     var newPoBtn = document.getElementById('pjNewPO');
     if(newPoBtn) newPoBtn.onclick = function(){
       var npo = blankPO();
