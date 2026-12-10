@@ -1961,25 +1961,63 @@
       }).then(function(created){ cb(created.result.id); });
     });
   }
-  function openDrivePicker(jobNumber, type, onPicked){
+  /* Job folders are named "<jobRef> - <customer>" (the Drive folder
+     bridge creates these on quote save - see ensureDriveJobFolder above),
+     but a job touched before that existed may still sit in a bare-number
+     folder. This matches either: exact name, or jobNumber followed by a
+     space - never a jobNumber that merely starts with another, longer
+     one. Mirrors findJobFolder_ in lanko-drive-bridge.gs and odin.html's
+     own copy so every app always lands on the same folder. */
+  function driveFindJobFolder(jobNumber, cb){
+    gapi.client.request({ path:'https://www.googleapis.com/drive/v3/files', params:{
+      q:"'"+DRIVE_ROOT_FOLDER_ID+"' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false",
+      fields:'files(id,name,createdTime)', supportsAllDrives:true, includeItemsFromAllDrives:true, pageSize:1000
+    }}).then(function(resp){
+      var all = resp.result.files||[];
+      var matches = all.filter(function(f){
+        if(f.name === jobNumber) return true;
+        if(f.name.indexOf(jobNumber) !== 0) return false;
+        return f.name.charAt(jobNumber.length) === ' ';
+      });
+      if(!matches.length){ cb(null); return; }
+      matches.sort(function(a,b){ return a.createdTime < b.createdTime ? -1 : 1; });
+      cb(matches[0].id);
+    });
+  }
+  function driveFolderFor(jobNumber, customerName, type, cb){
+    var job = jobNumber || '0-General';
+    if(job === '0-General'){
+      driveFindOrCreateFolder(DRIVE_ROOT_FOLDER_ID, job, function(jobId){
+        driveFindOrCreateFolder(jobId, type, cb);
+      });
+      return;
+    }
+    driveFindJobFolder(job, function(jobId){
+      if(jobId){ driveFindOrCreateFolder(jobId, type, cb); return; }
+      var name = customerName ? (job+' - '+customerName) : job;
+      driveFindOrCreateFolder(DRIVE_ROOT_FOLDER_ID, name, function(newJobId){
+        driveFindOrCreateFolder(newJobId, type, cb);
+      });
+    });
+  }
+  function openDrivePicker(jobNumber, customerName, type, onPicked){
     loadDrivePicker(function(){
       ensureDriveAuth(function(){
-        driveFindOrCreateFolder(DRIVE_ROOT_FOLDER_ID, jobNumber || '0-General', function(jobId){
-          driveFindOrCreateFolder(jobId, type, function(folderId){
-            var uploadView = new google.picker.DocsUploadView().setParent(folderId);
-            var browseView = new google.picker.DocsView(google.picker.ViewId.DOCS)
-              .setParent(folderId).setIncludeFolders(false).setSelectFolderEnabled(false);
-            new google.picker.PickerBuilder()
-              .addView(uploadView).addView(browseView)
-              .setOAuthToken(driveAccessToken).setDeveloperKey(DRIVE_API_KEY)
-              .setCallback(function(data){
-                if(data.action === google.picker.Action.PICKED){
-                  onPicked((data.docs||[]).map(function(doc){
-                    return { name:doc.name, url:doc.url, id:doc.id, mimeType:doc.mimeType, sizeBytes:doc.sizeBytes };
-                  }));
-                }
-              }).build().setVisible(true);
-          });
+        driveFolderFor(jobNumber, customerName, type, function(folderId){
+          var uploadView = new google.picker.DocsUploadView().setParent(folderId);
+          var browseView = new google.picker.DocsView(google.picker.ViewId.DOCS)
+            .setParent(folderId).setIncludeFolders(false).setSelectFolderEnabled(false);
+          new google.picker.PickerBuilder()
+            .enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
+            .addView(uploadView).addView(browseView)
+            .setOAuthToken(driveAccessToken).setDeveloperKey(DRIVE_API_KEY)
+            .setCallback(function(data){
+              if(data.action === google.picker.Action.PICKED){
+                onPicked((data.docs||[]).map(function(doc){
+                  return { name:doc.name, url:doc.url, id:doc.id, mimeType:doc.mimeType, sizeBytes:doc.sizeBytes };
+                }));
+              }
+            }).build().setVisible(true);
         });
       });
     });
@@ -2078,7 +2116,7 @@
   function wireQuoteInternalCards(q){
     var at = document.getElementById('qAttach');
     if(at) at.onclick = function(){
-      openDrivePicker(String(q.jobRef || baseNum(q.num) || '').trim(), 'Drawings', function(picked){
+      openDrivePicker(String(q.jobRef || baseNum(q.num) || '').trim(), (cust(q.customerId)||{}).name || '', 'Drawings', function(picked){
         if(!picked.length) return;
         var stored = quoteById(q.id) || q;
         var list = (stored.files || []).concat(picked.map(function(f){

@@ -1149,6 +1149,7 @@
           var browseView = new google.picker.DocsView(google.picker.ViewId.DOCS)
             .setParent(folderId).setIncludeFolders(false).setSelectFolderEnabled(false);
           new google.picker.PickerBuilder()
+            .enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
             .addView(uploadView).addView(browseView)
             .setOAuthToken(driveAccessToken).setDeveloperKey(DRIVE_API_KEY)
             .setCallback(function(data){
